@@ -1,0 +1,33 @@
+.privacy-page { min-height: 100vh; }
+.privacy-header { position: relative; z-index: 2; border-bottom: 1px solid var(--color-line); background: var(--color-ink); }
+.privacy-header-inner { display: flex; min-height: 84px; align-items: center; justify-content: space-between; gap: 1rem; }
+.privacy-back { color: var(--color-gold-light); font-size: .78rem; font-weight: 600; }
+.privacy-back:hover { color: var(--color-ivory); }
+.privacy-main { padding-block: clamp(4rem, 8vw, 7rem); }
+.privacy-container { max-width: 900px; }
+.privacy-container > h1 { margin-bottom: 1.4rem; }
+.privacy-container > h1 em { color: var(--color-gold-light); }
+.privacy-lead { max-width: 720px; color: var(--color-ivory-muted); font-size: 1.05rem; }
+.privacy-status { margin: 1.5rem 0 2.5rem; color: var(--color-gold-light); font-size: .68rem; letter-spacing: .08em; }
+.privacy-index { display: grid; gap: .75rem; margin-bottom: 3rem; padding: 1.5rem; border: 1px solid var(--color-line); background: var(--color-charcoal); }
+.privacy-index strong { margin-bottom: .2rem; color: var(--color-gold-light); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
+.privacy-index a { width: fit-content; color: var(--color-ivory-muted); font-size: .85rem; }
+.privacy-index a:hover { color: var(--color-gold-light); }
+.privacy-section { padding-block: 2rem; border-top: 1px solid var(--color-line); scroll-margin-top: 1.5rem; }
+.privacy-section h2 { margin-bottom: 1rem; font-size: clamp(1.65rem, 3vw, 2.3rem); }
+.privacy-section p, .privacy-section li { color: var(--color-ivory-muted); font-size: .92rem; }
+.privacy-section ul { display: grid; gap: .7rem; padding-left: 1.25rem; }
+.privacy-section li::marker { color: var(--color-gold-light); }
+.privacy-note { margin-top: 2rem; padding: 1.4rem 1.5rem; border-left: 3px solid var(--color-gold); background: var(--color-charcoal); }
+.privacy-note strong { color: var(--color-gold-light); }
+.privacy-note p { margin: .4rem 0 0; color: var(--color-ivory-muted); font-size: .85rem; }
+.privacy-home { margin-top: 2rem; }
+.privacy-footer { margin-top: 2rem; }
+.privacy-footer .footer-bottom { min-height: 64px; }
+@media (max-width: 520px) {
+  .privacy-header-inner { min-height: 72px; }
+  .privacy-back { font-size: .7rem; }
+  .privacy-index { padding: 1.2rem; }
+  .privacy-section { padding-block: 1.6rem; }
+  .privacy-home { width: 100%; }
+}

@@ -175,3 +175,11 @@ h1 em, h2 em { color: var(--color-gold-light); font-weight: 500; }
 .gallery-slide, .review-card { scroll-snap-stop: always; }
 .review-demo-label { display: inline-flex; align-items: center; min-height: 28px; padding: .3rem .55rem; border: 1px solid var(--color-gold); color: var(--color-gold-light); font-size: .58rem; font-weight: 700; letter-spacing: .12em; }
 .review-card blockquote { margin-top: 1.2rem; }
+
+/* Etapa 08 — links legais no rodapé */
+.footer-legal { display: flex; align-items: center; gap: 1.25rem; }
+.footer-legal a { color: var(--color-ivory-muted); font-size: .75rem; }
+.footer-legal a:hover { color: var(--color-gold-light); }
+@media (max-width: 720px) {
+  .footer-legal { align-items: flex-start; flex-direction: column; gap: .65rem; }
+}
