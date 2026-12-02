@@ -122,6 +122,7 @@ dialog?.addEventListener("close", () => {
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 populateIdentity();
+applyResponsiveImages();
 renderServices();
 renderHours();
 renderGallery();
