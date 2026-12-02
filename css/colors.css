@@ -30,6 +30,7 @@
   --color-white: #fff;
   --color-gold-tint: rgba(177, 138, 82, .12);
   --color-ink-glass: rgba(23, 21, 18, .72);
+  --color-ink-glass-soft: rgba(23, 21, 18, .55);
   --color-ink-glass-strong: rgba(23, 21, 18, .96);
   --color-ink-glass-solid: rgba(23, 21, 18, .98);
   --color-charcoal-glass: rgba(36, 33, 29, .35);
