@@ -1,5 +1,11 @@
 import { siteData, formatPrice } from "./data.js";
-import { renderServices, renderHours, renderGallery, renderTestimonials } from "./components.js";
+import {
+  renderServices,
+  renderSelectedServices,
+  renderHours,
+  renderGallery,
+  renderTestimonials
+} from "./components.js";
 
 const selectedServices = new Set();
 const menuButton = document.querySelector(".menu-toggle");
@@ -14,19 +20,63 @@ function showToast(message) {
   window.setTimeout(() => toast.classList.remove("is-visible"), 2800);
 }
 
+function getSelectedServices() {
+  return siteData.services.filter(service => selectedServices.has(service.id));
+}
+
 function updateSelection() {
-  const selected = siteData.services.filter(service => selectedServices.has(service.id));
+  const selected = getSelectedServices();
   const total = selected.reduce((sum, service) => sum + service.price, 0);
   const bar = document.querySelector("#selection-bar");
   if (!bar) return;
+
   bar.hidden = selected.length === 0;
-  document.querySelector("#selection-summary").textContent = selected.map(item => item.name).join(" + ");
   document.querySelector("#selection-total").textContent = formatPrice(total);
+  renderSelectedServices(selected);
   renderServices(selectedServices);
 }
 
+function toggleServiceSelection(id) {
+  const service = siteData.services.find(item => item.id === id);
+  if (!service) return;
+
+  if (selectedServices.has(id)) {
+    selectedServices.delete(id);
+    updateSelection();
+    showToast(`${service.name} removido da seleção.`);
+    return;
+  }
+
+  const conflicts = new Set(service.conflictsWith || []);
+  const removed = getSelectedServices().filter(item => conflicts.has(item.id));
+  removed.forEach(item => selectedServices.delete(item.id));
+  selectedServices.add(id);
+  updateSelection();
+
+  if (removed.length) {
+    showToast(`${removed.map(item => item.name).join(" e ")} removido(s) para evitar cobrança duplicada.`);
+  } else {
+    showToast(`${service.name} adicionado à seleção.`);
+  }
+}
+
+function removeSelectedService(id) {
+  if (!selectedServices.has(id)) return;
+  const service = siteData.services.find(item => item.id === id);
+  selectedServices.delete(id);
+  updateSelection();
+  if (service) showToast(`${service.name} removido da seleção.`);
+}
+
+function clearSelection() {
+  if (!selectedServices.size) return;
+  selectedServices.clear();
+  updateSelection();
+  showToast("Sua seleção foi limpa.");
+}
+
 function openBooking() {
-  const selected = siteData.services.filter(service => selectedServices.has(service.id));
+  const selected = getSelectedServices();
   const summary = selected.length
     ? selected.map(item => `• ${item.name} — ${formatPrice(item.price)}`).join("\n") + `\nTotal demonstrativo: ${formatPrice(selected.reduce((sum, item) => sum + item.price, 0))}`
     : "Nenhum serviço selecionado. Você pode explorar o cardápio e montar uma combinação.";
@@ -51,15 +101,12 @@ function applyResponsiveImages() {
   document.querySelectorAll("[data-responsive-image]").forEach(image => {
     const config = siteData.images?.[image.dataset.responsiveImage];
     if (!config) return;
-
     image.width = config.width;
     image.height = config.height;
 
     const candidates = Array.isArray(config.sources) ? config.sources : [];
-    const validCandidates = candidates.filter(source => source.src && Number(source.width) > 0);
-    const srcset = validCandidates
-      .map(source => `${source.src} ${Number(source.width)}w`)
-      .join(", ");
+    const srcset = candidates.filter(source => source.src && Number(source.width) > 0)
+      .map(source => `${source.src} ${Number(source.width)}w`).join(", ");
     const pictureSource = image.closest("picture")?.querySelector('source[type="image/webp"]');
 
     if (pictureSource) {
@@ -72,7 +119,6 @@ function applyResponsiveImages() {
       if (srcset) image.srcset = srcset;
       else image.removeAttribute("srcset");
     }
-
     image.src = config.src;
   });
 }
@@ -94,20 +140,19 @@ menuButton?.addEventListener("click", () => {
   const isOpen = menuButton.getAttribute("aria-expanded") === "true";
   menuButton.setAttribute("aria-expanded", String(!isOpen));
   menuButton.setAttribute("aria-label", isOpen ? "Abrir menu" : "Fechar menu");
-  navigation.classList.toggle("is-open", !isOpen);
+  navigation?.classList.toggle("is-open", !isOpen);
 });
 
 navigation?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
 
 document.addEventListener("click", event => {
   const selectButton = event.target.closest("[data-select-service]");
-  if (selectButton) {
-    const id = selectButton.dataset.selectService;
-    if (selectedServices.has(id)) selectedServices.delete(id);
-    else selectedServices.add(id);
-    updateSelection();
-  }
+  if (selectButton) toggleServiceSelection(selectButton.dataset.selectService);
 
+  const removeButton = event.target.closest("[data-remove-service]");
+  if (removeButton) removeSelectedService(removeButton.dataset.removeService);
+
+  if (event.target.closest("#clear-selection")) clearSelection();
   if (event.target.closest(".js-book")) openBooking();
 
   const scrollButton = event.target.closest("[data-scroll]");
