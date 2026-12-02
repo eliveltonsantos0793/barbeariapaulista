@@ -17,7 +17,7 @@ Site demonstrativo de uma barbearia com identidade genérica, estética clássic
 - `css/style.css`: estilos e componentes
 - `css/responsive.css`: layout responsivo e acessibilidade de movimento
 - `js/data.js`: fonte única de dados demonstrativos
-- `js/components.js`: renderização dos serviços, horários e avaliações
+- `js/components.js`: renderização dos serviços, horários, galeria e avaliações
 - `js/main.js`: interações, seleção de serviços, cálculo e simulação de agendamento
 - `assets/images/`: imagens ilustrativas do projeto
 
