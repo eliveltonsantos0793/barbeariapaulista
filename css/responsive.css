@@ -16,7 +16,7 @@
   .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-6px) rotate(-45deg); }
   .main-nav { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; flex-direction: column; gap: 0; padding: .5rem 1rem 1.2rem; border-bottom: 1px solid var(--color-line); background: var(--color-ink-glass-solid); }
   .main-nav.is-open { display: flex; }
-  .main-nav > a { padding: .85rem .2rem; border-bottom: 1px solid rgba(242,234,220,.08); font-size: .78rem; }
+  .main-nav > a { padding: .85rem .2rem; border-bottom: 1px solid var(--color-ivory-hairline); font-size: .78rem; }
   .main-nav .button { margin-top: .9rem; }
   .hero { min-height: 760px; min-height: 100svh; align-items: end; }
   .hero-image { object-position: 58% center; }
