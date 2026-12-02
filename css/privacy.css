@@ -31,3 +31,13 @@
   .privacy-section { padding-block: 1.6rem; }
   .privacy-home { width: 100%; }
 }
+
+
+:root[data-theme="light"] .privacy-header { background: var(--color-ink); }
+:root[data-theme="light"] .privacy-section { border-color: var(--color-line); }
+:root[data-theme="light"] .privacy-note { background: #ebe4d8; }
+.privacy-header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; }
+@media (max-width: 520px) {
+  .privacy-header-actions { gap: .5rem; }
+  .privacy-header-actions .theme-toggle { padding-inline: .55rem; font-size: .62rem; }
+}

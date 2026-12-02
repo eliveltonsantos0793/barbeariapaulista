@@ -48,3 +48,43 @@
   --transition: 220ms ease;
   color-scheme: dark;
 }
+
+/* Tema claro — preserva a paleta dourada e a tipografia clássica */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #f5f1e8;
+  --color-charcoal: #ebe4d8;
+  --color-charcoal-soft: #e2d8c9;
+  --color-ivory: #29231c;
+  --color-ivory-muted: #655b4e;
+  --color-wood: #594333;
+  --color-wood-deep: #30271e;
+  --color-ivory-strong: rgba(41, 35, 28, .9);
+  --color-ivory-medium: rgba(41, 35, 28, .58);
+  --color-ivory-faint: rgba(41, 35, 28, .12);
+  --color-ivory-hairline: rgba(41, 35, 28, .1);
+  --color-ivory-border: rgba(89, 67, 51, .45);
+  --color-line: rgba(130, 96, 52, .25);
+  --color-footer: #e9e1d4;
+  --color-copy-dark: #62594e;
+  --color-caption-dark: #786e60;
+  --color-gold-tint: rgba(177, 138, 82, .13);
+  --color-ink-glass: rgba(245, 241, 232, .9);
+  --color-ink-glass-soft: rgba(245, 241, 232, .78);
+  --color-ink-glass-strong: rgba(245, 241, 232, .97);
+  --color-ink-glass-solid: rgba(245, 241, 232, .99);
+  --color-charcoal-glass: rgba(235, 228, 216, .72);
+  --color-brown-border: rgba(89, 67, 51, .35);
+  --color-black-soft: rgba(20, 16, 12, .72);
+  --color-ivory-hairline-soft: rgba(41, 35, 28, .12);
+  --color-visit-start: #e8ddcb;
+  --color-visit-end: #f5f1e8;
+  --color-overlay: rgba(18, 16, 13, .76);
+  --color-overlay-strong: rgba(18, 16, 13, .96);
+  --color-overlay-medium: rgba(18, 16, 13, .72);
+  --color-overlay-soft: rgba(18, 16, 13, .24);
+  --color-hero-bottom: rgba(18, 16, 13, .55);
+  --color-hero-mobile-strong: rgba(18, 16, 13, .97);
+  --color-hero-mobile-mid: rgba(18, 16, 13, .72);
+  --color-hero-mobile-soft: rgba(18, 16, 13, .35);
+}

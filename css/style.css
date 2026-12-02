@@ -183,3 +183,58 @@ h1 em, h2 em { color: var(--color-gold-light); font-weight: 500; }
 @media (max-width: 720px) {
   .footer-legal { align-items: flex-start; flex-direction: column; gap: .65rem; }
 }
+
+
+/* Controles e superfícies adaptáveis ao tema */
+.theme-toggle {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .55rem .8rem;
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--color-ivory);
+  font-size: .68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transition), background var(--transition), border-color var(--transition);
+}
+.theme-toggle:hover {
+  border-color: var(--color-gold);
+  background: var(--color-gold-tint);
+  color: var(--color-gold-light);
+}
+.theme-toggle span:first-child { color: var(--color-gold-light); font-size: 1.1rem; line-height: 1; }
+:root[data-theme="light"] .intro,
+:root[data-theme="light"] .gallery {
+  background: #e9e1d4;
+  color: #29231c;
+}
+:root[data-theme="light"] .intro .section-copy,
+:root[data-theme="light"] .gallery .demo-caption { color: #655b4e; }
+:root[data-theme="light"] .intro .eyebrow,
+:root[data-theme="light"] .gallery .eyebrow,
+:root[data-theme="light"] .gallery h2 em { color: #594333; }
+:root[data-theme="light"] .hero-overlay {
+  background: linear-gradient(90deg, rgba(18,16,13,.96) 0%, rgba(18,16,13,.76) 48%, rgba(18,16,13,.24) 100%), linear-gradient(0deg, rgba(18,16,13,.55), transparent 60%);
+}
+:root[data-theme="light"] .site-header { border-color: rgba(41,35,28,.12); }
+:root[data-theme="light"] .button { color: #211b13; }
+:root[data-theme="light"] .button-ghost { color: var(--color-ivory); }
+:root[data-theme="light"] .button-ghost:hover { color: #594333; }
+:root[data-theme="light"] .service-card,
+:root[data-theme="light"] .review-card,
+:root[data-theme="light"] .visit-card,
+:root[data-theme="light"] .privacy-index,
+:root[data-theme="light"] .privacy-note { box-shadow: 0 8px 28px rgba(58,44,27,.05); }
+:root[data-theme="light"] .booking-fields input { background: #fffdf8; color: #29231c; color-scheme: light; }
+:root[data-theme="light"] .privacy-back { color: #8a6535; }
+
+
+:root[data-theme="light"] .hero-content { color: #f2eadc; }
+:root[data-theme="light"] .hero-content .hero-copy,
+:root[data-theme="light"] .hero-content .demo-note { color: #c8bdad; }
+:root[data-theme="light"] .hero-content h1 { color: #f2eadc; }

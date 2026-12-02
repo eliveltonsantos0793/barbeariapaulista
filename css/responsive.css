@@ -108,3 +108,9 @@
     justify-content: space-between;
   }
 }
+
+
+@media (max-width: 420px) {
+  .theme-toggle { min-height: 42px; gap: .3rem; padding-inline: .55rem; font-size: .62rem; }
+  .header-inner { gap: .55rem; }
+}
