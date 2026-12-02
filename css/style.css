@@ -153,3 +153,12 @@ h1 em, h2 em { color: var(--color-gold-light); font-weight: 500; }
   .selection-bar { align-items: stretch; }
   .selection-actions { min-width: 0; align-items: stretch; }
 }
+
+
+/* Etapa 04 — campos da solicitação de agendamento */
+.booking-fields { display: grid; gap: .5rem; margin: 1.2rem 0; }
+.booking-fields[hidden] { display: none; }
+.booking-fields label { margin-top: .35rem; color: var(--color-gold-light); font-size: .72rem; font-weight: 700; letter-spacing: .04em; }
+.booking-fields input { width: 100%; min-height: 46px; padding: .7rem .8rem; border: 1px solid var(--color-line); border-radius: 2px; background: var(--color-ink); color: var(--color-ivory); font: inherit; color-scheme: dark; }
+.booking-fields input:focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 2px; }
+#booking-form .dialog-confirm { width: 100%; }
