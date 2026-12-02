@@ -34,3 +34,12 @@
 - Indicadores devem refletir o item visível; controles anterior/próximo devem respeitar os limites.
 - Depoimentos são fictícios e devem ser identificados como demonstrativos. Não apresentar estrelas, notas ou avaliações como reais.
 - Não adicionar rolagem automática nesta etapa.
+
+
+## Etapa 06 — SEO, acessibilidade e responsividade
+- Manter favicon genérico e metadados sociais sem inventar domínio, URL canônica ou imagem social absoluta.
+- Não criar sitemap.xml/robots.txt até existir URL definitiva aprovada.
+- Preservar nomes acessíveis, foco visível, navegação por teclado e movimento reduzido.
+- Ao fechar o diálogo, devolver foco ao acionador; preferir comportamento nativo de `dialog` em vez de implementar focus trap manual.
+- Menu móvel deve fechar por Escape, clique externo, navegação e mudança para viewport desktop.
+- Testar telas estreitas sem introduzir overflow horizontal indevido.
