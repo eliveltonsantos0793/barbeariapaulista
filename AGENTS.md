@@ -4,8 +4,10 @@
 - Projeto demonstrativo de portfólio, com identidade genérica e estilo clássico/elegante.
 - Não há autorização para utilizar nome, fotografias, endereço, telefone, avaliações ou qualquer informação de um estabelecimento real.
 - Não invente associação comercial, depoimentos, clientes ou resultados. Conteúdo fictício deve estar identificado como demonstrativo.
-- Não direcione contatos para terceiros. O agendamento atual é uma simulação local, sem envio de mensagens ou reserva real.
-- Não adicionar formulários, banco de dados, analytics ou integrações externas sem decisão explícita do usuário.
+- Não direcione contatos para terceiros nem configure dados reais sem autorização do responsável pela empresa.
+- O agendamento possui dois modos configuráveis em `js/data.js`: `demo` (padrão público, sem envio) e `whatsapp` (solicitação iniciada pelo visitante via WhatsApp, sem confirmação automática de reserva).
+- O modo WhatsApp só pode ser ativado para um cliente após autorização expressa e configuração do número comercial correto em `siteData.contact.whatsapp`.
+- Não adicionar banco de dados, analytics, APIs de terceiros ou integrações além do link oficial `wa.me` sem decisão explícita do usuário.
 
 ## Arquitetura aprovada
 - HTML5, CSS3 e JavaScript puro (ES Modules).
@@ -13,7 +15,7 @@
 - `css/colors.css`: paleta e tokens.
 - `css/style.css`: estilos gerais.
 - `css/responsive.css`: responsividade e preferências de movimento.
-- `js/data.js`: fonte única de conteúdo e dados demonstrativos.
+- `js/data.js`: fonte única de conteúdo, dados da empresa e configuração do modo de agendamento.
 - `js/components.js`: renderização de serviços, horários, galeria e avaliações a partir dos dados.
 - `js/main.js`: interações e inicialização.
 - `assets/images/`: imagens ilustrativas.
