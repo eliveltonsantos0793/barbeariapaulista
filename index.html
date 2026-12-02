@@ -34,7 +34,7 @@
         <a href="#galeria">Galeria</a>
         <a href="#avaliacoes">Avaliações</a>
         <a href="#visite">Visite</a>
-        <button class="button button-small js-book" type="button">Agendar horário</button>
+        <button class="button button-small js-book" type="button">Simular agendamento</button>
       </nav>
     </div>
   </header>
@@ -43,7 +43,7 @@
     <section class="hero">
       <picture class="responsive-image">
         <source type="image/webp" srcset="assets/images/hero-480.webp 480w, assets/images/hero-960.webp 960w, assets/images/hero-1376.webp 1376w" sizes="100vw">
-      <img class="hero-image" data-responsive-image="hero" src="assets/images/hero.png" alt="" width="1376" height="768" sizes="100vw" loading="eager" decoding="async" fetchpriority="high">
+        <img class="hero-image" data-responsive-image="hero" src="assets/images/hero.png" alt="" width="1376" height="768" sizes="100vw" loading="eager" decoding="async" fetchpriority="high">
       </picture>
       <div class="hero-overlay"></div>
       <div class="container hero-content">
@@ -74,10 +74,16 @@
           <p>Escolha um serviço ou monte uma combinação. Os valores exibidos são fictícios e servem apenas para demonstrar a funcionalidade.</p>
         </div>
         <div class="service-grid" id="service-list" aria-live="polite"></div>
-        <aside class="selection-bar" id="selection-bar" hidden aria-live="polite">
-          <div><span class="selection-label">SUA SELEÇÃO</span><p id="selection-summary">Nenhum serviço selecionado</p></div>
-          <div class="selection-total"><span>Total demonstrativo</span><strong id="selection-total">R$ 0,00</strong></div>
-          <button class="button js-book" type="button">Simular agendamento</button>
+        <aside class="selection-bar" id="selection-bar" hidden aria-live="polite" aria-label="Resumo da seleção de serviços">
+          <div class="selection-details">
+            <div class="selection-heading"><span class="selection-label">SUA SELEÇÃO</span><strong id="selection-count">0 serviços selecionados</strong></div>
+            <div class="selected-services" id="selected-services"></div>
+            <button class="clear-selection" id="clear-selection" type="button">Limpar seleção</button>
+          </div>
+          <div class="selection-actions">
+            <div class="selection-total"><span>Total demonstrativo</span><strong id="selection-total">R$ 0,00</strong></div>
+            <button class="button js-book" type="button">Simular agendamento</button>
+          </div>
         </aside>
       </div>
     </section>
@@ -87,11 +93,11 @@
         <div class="experience-photos">
           <picture class="responsive-image">
             <source type="image/webp" srcset="assets/images/corte-480.webp 480w, assets/images/corte-960.webp 960w, assets/images/corte-1408.webp 1408w" sizes="(max-width: 720px) 82vw, 38vw">
-          <img class="photo-main" data-responsive-image="experienceMain" src="assets/images/corte.png" alt="Cena ilustrativa de um serviço de corte" width="1408" height="768" sizes="(max-width: 720px) 82vw, 38vw" loading="lazy" decoding="async" fetchpriority="low">
+            <img class="photo-main" data-responsive-image="experienceMain" src="assets/images/corte.png" alt="Cena ilustrativa de um serviço de corte" width="1408" height="768" sizes="(max-width: 720px) 82vw, 38vw" loading="lazy" decoding="async" fetchpriority="low">
           </picture>
           <picture class="responsive-image">
             <source type="image/webp" srcset="assets/images/barba-480.webp 480w, assets/images/barba-960.webp 960w, assets/images/barba-1408.webp 1408w" sizes="(max-width: 720px) 48vw, 24vw">
-          <img class="photo-detail" data-responsive-image="experienceDetail" src="assets/images/barba.png" alt="Detalhe ilustrativo de cuidado com a barba" width="1408" height="768" sizes="(max-width: 720px) 48vw, 24vw" loading="lazy" decoding="async" fetchpriority="low">
+            <img class="photo-detail" data-responsive-image="experienceDetail" src="assets/images/barba.png" alt="Detalhe ilustrativo de cuidado com a barba" width="1408" height="768" sizes="(max-width: 720px) 48vw, 24vw" loading="lazy" decoding="async" fetchpriority="low">
           </picture>
           <div class="photo-caption"><span>01 / 03</span> O cuidado está nos detalhes</div>
         </div>
@@ -160,6 +166,6 @@
     <button class="button dialog-confirm" type="button">Entendi</button>
     <small>Não há integração com WhatsApp nem reserva real nesta versão.</small>
   </dialog>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
