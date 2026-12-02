@@ -50,8 +50,7 @@ Os dados editáveis estão centralizados em `js/data.js`. Só configure número 
 - É possível remover itens individualmente ou limpar toda a seleção.
 - O combo “Cabelo & barba” é incompatível com os serviços individuais de corte, degradê e barba na mesma seleção; ao trocar entre essas opções, os itens conflitantes são removidos e o visitante recebe um aviso.
 - Os botões de seleção usam estado acessível com `aria-pressed`, nomes acessíveis e controles nativos operáveis por teclado.
-- Os botões de ação usam o rótulo “Simular agendamento”; o resumo apresenta somente os itens atualmente selecionados.
-- A janela continua sendo uma demonstração local: não envia mensagens, não cria reservas e não se conecta a serviços externos.
+- O modo público padrão usa o rótulo “Simular agendamento” e não envia dados. O modo comercial opcional, quando configurado e autorizado, abre o WhatsApp com uma solicitação preenchida; não confirma reservas automaticamente.
 - **Pendente de homologação:** testar os fluxos completos em navegador desktop e móvel, incluindo seleção, conflitos, remoção, limpeza, abertura/fechamento do diálogo e navegação por teclado.
 - As pendências de homologação da Etapa 03 (teste real das imagens responsivas e confirmação de origem/licença) continuam registradas separadamente.
 
