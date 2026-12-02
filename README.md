@@ -119,3 +119,34 @@ A Etapa 04 foi ampliada para que o mesmo modelo possa ser personalizado para uma
 - Configurados `og:image`, dimensões, tipo, texto alternativo, `twitter:image` e `twitter:card=summary_large_image`.
 - A imagem usa URL absoluta do arquivo público no GitHub, sem presumir domínio próprio ou URL canônica da página.
 - **Pendente:** validar a renderização em WhatsApp, Facebook e LinkedIn. Alguns serviços podem ter suporte limitado a SVG em prévias; se houver incompatibilidade, será necessária uma versão PNG/JPEG hospedada em URL pública estável.
+
+
+## Etapa 07 — testes completos e auditoria de homologação
+
+**Status: em andamento — auditoria estática inicial concluída; homologação final pendente.**
+
+### Revisão da arquitetura
+
+- Arquitetura aprovada preservada: HTML5 semântico, CSS3 separado em paleta/estilos/responsividade e JavaScript puro com ES Modules.
+- Dados de conteúdo e configuração permanecem centralizados em `js/data.js`; renderização permanece em `js/components.js`; interações permanecem em `js/main.js`.
+- Não foram introduzidos frameworks, banco de dados, analytics, integrações ou dependências de interface.
+- A publicação na Hostinger continua fora do escopo autorizado.
+
+### Auditoria estática inicial
+
+- **11/11 verificações estáticas aprovadas:** IDs HTML únicos; links internos com destinos existentes; imagens HTML com atributo alt; referências ARIA válidas; um único H1; carregamento por módulo; modo demonstrativo padrão; depoimentos identificados como fictícios; navegação de carrossel por teclado; respeito a movimento reduzido; e ausência de confirmação automática no fluxo WhatsApp.
+- **18 ativos verificados no repositório:** quatro PNGs originais, 12 variantes WebP, favicon SVG e cartão social SVG.
+- Esta verificação não equivale a execução em navegador, teste de leitor de tela, inspeção visual ou validação de prévias sociais.
+
+### Pendências para homologação
+
+- Executar testes funcionais em navegador real: seleção de serviços, conflitos de combos, remoção, limpeza, cálculo, diálogo demonstrativo e comportamento de fallback.
+- Testar menu móvel, Escape, clique externo, navegação, restauração de foco, diálogo e teclado.
+- Testar galeria/depoimentos por toque, arraste, controles, setas, Home/End, limites e movimento reduzido.
+- Verificar layout e ausência de overflow em larguras móveis estreitas, tablet e desktop; conferir console e carregamento de fontes/imagens.
+- Confirmar favicon e metadados sociais; validar cartão no WhatsApp, Facebook e LinkedIn. A prévia do WhatsApp ainda não foi confirmada; o uso de SVG pode exigir alternativa PNG/JPEG.
+- Confirmar origem/licença das imagens ilustrativas (pendência herdada da Etapa 03).
+- Validar a seleção real de variantes WebP e métricas de desempenho em navegador.
+- As pendências de homologação da Etapa 06 permanecem abertas. O relato de dificuldade na prévia do WhatsApp foi registrado como pendência, não como aprovação.
+
+Nenhuma etapa foi declarada homologada nesta auditoria inicial. A Etapa 07 só poderá ser encerrada após os testes técnicos e a validação do usuário, com pendências e limitações explicitamente registradas.
