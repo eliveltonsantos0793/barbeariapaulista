@@ -186,9 +186,10 @@ function getCarouselItems(track) {
 function getActiveCarouselIndex(track) {
   const items = getCarouselItems(track);
   if (!items.length) return 0;
+  const trackLeft = track.getBoundingClientRect().left;
   return items.reduce((bestIndex, item, index) => {
-    const itemLeft = item.offsetLeft - track.offsetLeft;
-    const bestLeft = items[bestIndex].offsetLeft - track.offsetLeft;
+    const itemLeft = item.getBoundingClientRect().left - trackLeft + track.scrollLeft;
+    const bestLeft = items[bestIndex].getBoundingClientRect().left - trackLeft + track.scrollLeft;
     return Math.abs(itemLeft - track.scrollLeft) < Math.abs(bestLeft - track.scrollLeft) ? index : bestIndex;
   }, 0);
 }
@@ -213,7 +214,7 @@ function moveCarousel(track, direction, destination = null) {
     ? Math.max(0, Math.min(items.length - 1, current + direction))
     : Math.max(0, Math.min(items.length - 1, destination));
   track.scrollTo({
-    left: items[next].offsetLeft - track.offsetLeft,
+    left: items[next].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft,
     behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
   });
   updateCarouselControls(track);
