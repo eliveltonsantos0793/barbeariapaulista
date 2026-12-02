@@ -10,7 +10,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE_DIR = ROOT / "assets" / "images"
-DATA_FILE = ROOT / "js" / "data.js"\nREADME_FILE = ROOT / "README.md"
+DATA_FILE = ROOT / "js" / "data.js"
 
 SOURCES = {
     "hero": "hero.png",
@@ -41,11 +41,7 @@ def make_variants(filename):
             if target_width != width:
                 resized = resized.resize((target_width, target_height), Image.Resampling.LANCZOS)
 
-            if "A" in resized.getbands():
-                output_image = resized.convert("RGBA")
-            else:
-                output_image = resized.convert("RGB")
-
+            output_image = resized.convert("RGBA" if "A" in resized.getbands() else "RGB")
             output = IMAGE_DIR / f"{Path(filename).stem}-{target_width}.webp"
             save_options = {"format": "WEBP", "quality": 82, "method": 6}
             if "icc_profile" in image.info:
@@ -108,8 +104,8 @@ def main():
     DATA_FILE.write_text(data, encoding="utf-8")
 
     for filename, result in results.items():
-        print(f"{filename}: {result['width']}x{result['height']} -> "
-              + ", ".join(f"{item['width']}w" for item in result["sources"]))
+        widths = ", ".join(f'{item["width"]}w' for item in result["sources"])
+        print(f'{filename}: {result["width"]}x{result["height"]} -> {widths}')
 
 if __name__ == "__main__":
     main()
