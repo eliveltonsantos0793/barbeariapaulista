@@ -37,12 +37,21 @@ export function renderHours() {
 export function renderGallery() {
   const target = document.querySelector("#gallery-track");
   if (!target) return;
-  target.innerHTML = siteData.gallery.map(item => `
+  target.innerHTML = siteData.gallery.map(item => {
+    const candidates = Array.isArray(item.sources) ? item.sources : [];
+    const srcset = candidates
+      .filter(source => source.src && Number(source.width) > 0)
+      .map(source => `${escapeHTML(source.src)} ${Number(source.width)}w`)
+      .join(", ");
+    const sizes = escapeHTML(item.sizes || "100vw");
+    const responsiveAttributes = srcset ? `srcset="${srcset}" sizes="${sizes}"` : `sizes="${sizes}"`;
+    return `
     <figure>
-      <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.alt)}" width="${Number(item.width) || 1408}" height="${Number(item.height) || 768}" loading="lazy" decoding="async" fetchpriority="low">
+      <img src="${escapeHTML(item.image)}" ${responsiveAttributes} alt="${escapeHTML(item.alt)}" width="${Number(item.width) || 1408}" height="${Number(item.height) || 768}" loading="lazy" decoding="async" fetchpriority="low">
       <figcaption>${escapeHTML(item.caption)}</figcaption>
     </figure>
-  `).join("");
+  `;
+  }).join("");
 }
 
 export function renderTestimonials() {
