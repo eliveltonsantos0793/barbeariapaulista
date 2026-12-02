@@ -8,6 +8,12 @@ export const siteData = {
     address: "",
     mapsUrl: ""
   },
+  // "demo" mantém a simulação. Para um cliente real, use "whatsapp"
+  // e configure o número comercial autorizado em contact.whatsapp.
+  booking: {
+    mode: "demo",
+    message: "Olá! Gostaria de solicitar um agendamento."
+  },
   // Variantes WebP selecionadas pelo navegador; PNGs preservados como fallback.
   images: {
     hero: {
