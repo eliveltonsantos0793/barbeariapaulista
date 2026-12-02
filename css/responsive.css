@@ -37,6 +37,7 @@
   .gallery-track { grid-auto-columns: minmax(78vw, 1fr); }
   .gallery-track figure { height: 340px; }
   .review-track { grid-auto-columns: minmax(82vw, 1fr); }
+  .gallery-track, .review-track { column-gap: .55rem; }
   .visit-grid { gap: 2.5rem; }
   .footer-main, .footer-bottom { align-items: flex-start; flex-direction: column; }
   .footer-main > p { margin: 0; }
