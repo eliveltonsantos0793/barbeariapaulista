@@ -54,3 +54,11 @@ Os dados editáveis estão centralizados em `js/data.js`. Só configure número 
 - A janela continua sendo uma demonstração local: não envia mensagens, não cria reservas e não se conecta a serviços externos.
 - **Pendente de homologação:** testar os fluxos completos em navegador desktop e móvel, incluindo seleção, conflitos, remoção, limpeza, abertura/fechamento do diálogo e navegação por teclado.
 - As pendências de homologação da Etapa 03 (teste real das imagens responsivas e confirmação de origem/licença) continuam registradas separadamente.
+
+
+### Homologação da Etapa 04
+
+- **Status: validada pelo usuário.**
+- Em 02/12/2026, o usuário confirmou que os recursos da Etapa 04 estão funcionando corretamente.
+- A validação cobre a implementação demonstrativa de seleção, resumo, remoção, limpeza e regras de incompatibilidade entre serviços.
+- Permanecem fora desta validação as pendências independentes da Etapa 03.
