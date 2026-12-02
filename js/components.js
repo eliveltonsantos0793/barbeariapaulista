@@ -76,4 +76,3 @@ export function renderTestimonials() {
       '<figcaption>' + escapeHTML(item.name) + ' · exemplo fictício</figcaption></figure>'
   ).join("");
 }
-}
