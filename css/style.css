@@ -232,3 +232,9 @@ h1 em, h2 em { color: var(--color-gold-light); font-weight: 500; }
 :root[data-theme="light"] .privacy-note { box-shadow: 0 8px 28px rgba(58,44,27,.05); }
 :root[data-theme="light"] .booking-fields input { background: #fffdf8; color: #29231c; color-scheme: light; }
 :root[data-theme="light"] .privacy-back { color: #8a6535; }
+
+
+:root[data-theme="light"] .hero-content { color: #f2eadc; }
+:root[data-theme="light"] .hero-content .hero-copy,
+:root[data-theme="light"] .hero-content .demo-note { color: #c8bdad; }
+:root[data-theme="light"] .hero-content h1 { color: #f2eadc; }
