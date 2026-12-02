@@ -1,29 +1,30 @@
-# Barbearia Paulisa — site da barbearia
+# Barbearia — projeto demonstrativo
 
-Site de página única para uma barbearia clássica. Não há formulários nem banco de dados: todo pedido de contato ou agendamento abre uma conversa no WhatsApp com a mensagem já preenchida.
+Site demonstrativo de uma barbearia com identidade genérica, estética clássica e elegante e conteúdo inteiramente ilustrativo.
 
-## O que tem no site
-
-- **Hero** com chamada direta para agendar no WhatsApp
-- **Cardápio de serviços** com preço e duração; cada serviço tem seu botão "Agendar", e o botão **+** monta um pacote com vários serviços, enviado de uma vez com o total
-- **A casa**: fotos do ambiente e diferenciais
-- **Depoimentos** de clientes
-- **Visite**: horários, endereço (link para o Google Maps) e número do WhatsApp
-- Botão flutuante do WhatsApp em todas as telas
-
-## Personalização
-
-Tudo fica em `src/data/site.ts`: nome, **número do WhatsApp** (somente dígitos, com código do país e DDD, ex. `5511987654321`), endereço, horários, Instagram, serviços, preços e depoimentos.
-
-As fotos ficam em `public/img/` e são servidas otimizadas pelo Netlify Image CDN.
+> Este projeto não representa nem anuncia um estabelecimento real. Não há autorização para utilizar nome, imagens ou informações de terceiros. Serviços, preços, horários e depoimentos são fictícios. O agendamento é apenas uma simulação: não envia mensagens nem reserva horários.
 
 ## Tecnologias
 
-TanStack Start (React 19), Tailwind CSS 4, lucide-react e deploy na Netlify.
+- HTML5 semântico
+- CSS3 (arquivos separados para paleta, estilos e responsividade)
+- JavaScript ES Modules, sem frameworks ou bibliotecas de interface
 
-## Rodando localmente
+## Estrutura
 
-```bash
-pnpm install
-netlify dev
-```
+- `index.html`: estrutura da página
+- `css/colors.css`: paleta de cores e tokens visuais
+- `css/style.css`: estilos e componentes
+- `css/responsive.css`: layout responsivo e acessibilidade de movimento
+- `js/data.js`: fonte única de dados demonstrativos
+- `js/components.js`: renderização dos serviços, horários e avaliações
+- `js/main.js`: interações, seleção de serviços, cálculo e simulação de agendamento
+- `assets/images/`: imagens ilustrativas do projeto
+
+## Executar localmente
+
+Por utilizar módulos JavaScript, abra a pasta com um servidor HTTP local (por exemplo, Live Server no VS Code) e acesse o endereço fornecido pelo servidor. Não é necessário instalar dependências ou executar um processo de build.
+
+## Personalização futura
+
+Os dados editáveis estão centralizados em `js/data.js`. Só configure número de WhatsApp, endereço, mapa ou informações reais após receber autorização expressa do responsável.

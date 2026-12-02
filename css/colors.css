@@ -1,0 +1,19 @@
+:root {
+  /* Paleta oficial — clássico e elegante */
+  --color-ink: #171512;
+  --color-charcoal: #24211d;
+  --color-charcoal-soft: #302b25;
+  --color-gold: #b18a52;
+  --color-gold-light: #d1b17b;
+  --color-ivory: #f2eadc;
+  --color-ivory-muted: #c8bdad;
+  --color-wood: #594333;
+  --color-line: rgba(209, 177, 123, .22);
+  --color-overlay: rgba(18, 16, 13, .76);
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", Arial, sans-serif;
+  --container-width: 1160px;
+  --section-space: clamp(5rem, 9vw, 8rem);
+  --transition: 220ms ease;
+  color-scheme: dark;
+}

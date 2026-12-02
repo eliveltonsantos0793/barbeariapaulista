@@ -1,21 +1,26 @@
-# Dom Navalha — guia para agentes
+# Barbearia — diretrizes do projeto
 
-Site de página única para uma barbearia, em português (pt-BR). **Requisito do cliente: sem formulários e sem banco de dados.** Toda chamada para contato ou serviço deve abrir o WhatsApp via `whatsappLink()`; não adicione Netlify Forms, banco de dados ou funções para contato.
+## Natureza e limites
+- Projeto demonstrativo de portfólio, com identidade genérica e estilo clássico/elegante.
+- Não há autorização para utilizar nome, fotografias, endereço, telefone, avaliações ou qualquer informação de um estabelecimento real.
+- Não invente associação comercial, depoimentos, clientes ou resultados. Conteúdo fictício deve estar identificado como demonstrativo.
+- Não direcione contatos para terceiros. O agendamento atual é uma simulação local, sem envio de mensagens ou reserva real.
+- Não adicionar formulários, banco de dados, analytics ou integrações externas sem decisão explícita do usuário.
 
-## Estrutura
-
-- `src/data/site.ts` — fonte única de conteúdo: dados da barbearia (número do WhatsApp, endereço, horários), serviços, depoimentos e helpers (`whatsappLink`, `formatPrice`, `img`).
-- `src/routes/index.tsx` — a página inteira, dividida em componentes de seção (Header, Hero, Services, House, Testimonials, Visit, Footer, FloatingWhats). `WhatsButton` é o botão padrão para qualquer CTA.
-- `src/routes/__root.tsx` — metadados (título/descrição em pt-BR) e Google Fonts (DM Serif Display + Manrope).
-- `src/styles.css` — tokens do tema Tailwind (`ink`, `moss`, `brass`, `cream`, `whats`), textura `grain`, animação da faixa de barbeiro `.pole` e `.rise`.
-- `public/img/` — fotos geradas para o site; sempre referencie via `img(file, width)` (Netlify Image CDN, webp), nunca o PNG original.
+## Arquitetura aprovada
+- HTML5, CSS3 e JavaScript puro (ES Modules).
+- `index.html`: estrutura semântica.
+- `css/colors.css`: paleta e tokens.
+- `css/style.css`: estilos gerais.
+- `css/responsive.css`: responsividade e preferências de movimento.
+- `js/data.js`: fonte única de conteúdo e dados demonstrativos.
+- `js/components.js`: renderização de componentes orientados pelos dados.
+- `js/main.js`: interações e inicialização.
+- `assets/images/`: imagens ilustrativas.
 
 ## Convenções
-
-- Mensagens do WhatsApp são pré-preenchidas com o serviço e o preço; mantenha esse padrão ao criar novos CTAs.
-- O "pacote" de serviços é apenas estado local (React) que gera o texto da mensagem — não é persistido.
-- O número em `site.whatsapp` é um placeholder até o dono informar o real.
-
-## Desenvolvimento
-
-`netlify dev` para rodar localmente; o build (`vite build`, publica `dist/client`) roda na Netlify. `src/routeTree.gen.ts` é gerado automaticamente.
+- Não espalhar dados de serviços, preços, horários ou textos no HTML.
+- Não inserir dependências de React, TypeScript, Tailwind, Vite, TanStack ou Netlify.
+- Não adicionar chaves, tokens, números ou endereços reais sem autorização.
+- Preservar acessibilidade, HTML semântico, navegação por teclado e `prefers-reduced-motion`.
+- Não publicar ou configurar hospedagem sem autorização específica.

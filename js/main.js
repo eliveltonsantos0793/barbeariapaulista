@@ -1,0 +1,83 @@
+import { siteData, formatPrice } from "./data.js";
+import { renderServices, renderHours, renderTestimonials } from "./components.js";
+
+const selectedServices = new Set();
+const menuButton = document.querySelector(".menu-toggle");
+const navigation = document.querySelector("#main-nav");
+const dialog = document.querySelector("#booking-dialog");
+const toast = document.querySelector("#toast");
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  window.setTimeout(() => toast.classList.remove("is-visible"), 2800);
+}
+
+function updateSelection() {
+  const selected = siteData.services.filter(service => selectedServices.has(service.id));
+  const total = selected.reduce((sum, service) => sum + service.price, 0);
+  const bar = document.querySelector("#selection-bar");
+  bar.hidden = selected.length === 0;
+  document.querySelector("#selection-summary").textContent = selected.map(item => item.name).join(" + ");
+  document.querySelector("#selection-total").textContent = formatPrice(total);
+  renderServices(selectedServices);
+}
+
+function openBooking() {
+  const selected = siteData.services.filter(service => selectedServices.has(service.id));
+  const summary = selected.length
+    ? selected.map(item => `• ${item.name} — ${formatPrice(item.price)}`).join("\n") + `\nTotal demonstrativo: ${formatPrice(selected.reduce((sum, item) => sum + item.price, 0))}`
+    : "Nenhum serviço selecionado. Você pode explorar o cardápio e montar uma combinação.";
+  document.querySelector("#dialog-summary").textContent = summary;
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else showToast("Prévia de agendamento: nenhuma reserva será realizada.");
+}
+
+function closeMenu() {
+  navigation.classList.remove("is-open");
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.setAttribute("aria-label", "Abrir menu");
+}
+
+menuButton.addEventListener("click", () => {
+  const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+  menuButton.setAttribute("aria-expanded", String(!isOpen));
+  menuButton.setAttribute("aria-label", isOpen ? "Abrir menu" : "Fechar menu");
+  navigation.classList.toggle("is-open", !isOpen);
+});
+
+navigation.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+
+document.addEventListener("click", event => {
+  const selectButton = event.target.closest("[data-select-service]");
+  if (selectButton) {
+    const id = selectButton.dataset.selectService;
+    if (selectedServices.has(id)) selectedServices.delete(id);
+    else selectedServices.add(id);
+    updateSelection();
+  }
+
+  if (event.target.closest(".js-book")) openBooking();
+
+  const scrollButton = event.target.closest("[data-scroll]");
+  if (scrollButton) {
+    const track = document.getElementById(scrollButton.dataset.scroll);
+    const direction = Number(scrollButton.dataset.direction || 1);
+    if (track) track.scrollBy({ left: direction * Math.max(280, track.clientWidth * .8), behavior: "smooth" });
+  }
+});
+
+document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
+document.querySelector(".dialog-confirm").addEventListener("click", () => dialog.close());
+dialog.addEventListener("close", () => document.body.classList.remove("dialog-open"));
+dialog.addEventListener("cancel", () => document.body.classList.remove("dialog-open"));
+dialog.addEventListener("click", event => {
+  if (event.target === dialog) dialog.close();
+});
+dialog.addEventListener("close", () => showToast("Demonstração encerrada. Nenhum agendamento foi enviado."));
+
+document.querySelector("#current-year").textContent = new Date().getFullYear();
+renderServices();
+renderHours();
+renderTestimonials();
+updateSelection();
