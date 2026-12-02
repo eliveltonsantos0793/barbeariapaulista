@@ -50,3 +50,11 @@
 - Manter `og:image` e `twitter:image` apontando para a imagem pública versionada no repositório enquanto não houver domínio de hospedagem aprovado.
 - Não inventar URL canônica ou domínio próprio.
 - Validar a compatibilidade real das prévias nas plataformas antes de considerar a etapa homologada; se SVG não for aceito, preparar variante PNG/JPEG e atualizar os metadados.
+
+
+## Etapa 07 — testes e auditoria de homologação
+- Não declarar a etapa homologada com base apenas em verificações estáticas.
+- Executar e documentar testes funcionais, acessibilidade, responsividade, imagens, SEO e prévias sociais em navegador/plataformas reais quando possível.
+- Registrar pendências herdadas das Etapas 03 e 06, inclusive licença/origem de imagens e compatibilidade do cartão social SVG.
+- Preservar a arquitetura HTML/CSS/JavaScript puro e a configuração demonstrativa padrão.
+- Não publicar na Hostinger sem autorização específica.
