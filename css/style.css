@@ -44,7 +44,7 @@ h1 em, h2 em { color: var(--color-gold-light); font-weight: 500; }
 .hero { position: relative; display: flex; min-height: min(850px, 100svh); align-items: center; overflow: hidden; background: var(--color-ink); }
 .hero-image, .hero-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-image { object-fit: cover; object-position: center 42%; }
-.hero-overlay { background: linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay) 48%, var(--color-overlay-soft) 100%), linear-gradient(0deg, rgba(18, 16, 13, .55), transparent 60%); }
+.hero-overlay { background: linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay) 48%, var(--color-overlay-soft) 100%), linear-gradient(0deg, var(--color-hero-bottom), transparent 60%); }
 .hero-content { position: relative; z-index: 1; padding-top: 7rem; padding-bottom: 4rem; }
 .hero-content .eyebrow { margin-bottom: 1.5rem; }
 .hero-copy { max-width: 540px; margin-bottom: 2rem; color: var(--color-ivory-muted); font-size: 1.03rem; }
@@ -109,7 +109,7 @@ h1 em, h2 em { color: var(--color-gold-light); font-weight: 500; }
 .visit { background: linear-gradient(120deg, var(--color-visit-start), var(--color-visit-end) 65%); }
 .visit-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 4rem; }
 .visit-grid h2 { max-width: 700px; }
-.visit-card { padding: 2rem; border: 1px solid var(--color-line); background: rgba(23,21,18,.55); }
+.visit-card { padding: 2rem; border: 1px solid var(--color-line); background: var(--color-ink-glass-soft); }
 .visit-icon { color: var(--color-gold-light); font-size: 1.5rem; }
 .visit-card h3 { margin: .4rem 0 1.3rem; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 500; }
 .visit-card dl { display: grid; gap: .7rem; margin: 0; }
