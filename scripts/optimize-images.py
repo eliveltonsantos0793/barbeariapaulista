@@ -10,7 +10,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE_DIR = ROOT / "assets" / "images"
-DATA_FILE = ROOT / "js" / "data.js"
+DATA_FILE = ROOT / "js" / "data.js"\nREADME_FILE = ROOT / "README.md"
 
 SOURCES = {
     "hero": "hero.png",
