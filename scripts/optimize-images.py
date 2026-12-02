@@ -118,11 +118,31 @@ def main():
         lines = html.splitlines()
         matches = 0
         for index, line in enumerate(lines):
-            if marker in line:
-                line = re.sub(r'\s+srcset="[^"]*"', "", line)
-                line = line.replace(">", f' srcset="{srcset}">', 1)
-                lines[index] = line
-                matches += 1
+            if marker not in line:
+                continue
+            indent = line[:len(line) - len(line.lstrip())]
+            sizes_match = re.search(r'\bsizes="([^"]+)"', line)
+            sizes = sizes_match.group(1) if sizes_match else "100vw"
+            image_line = re.sub(r'\s+srcset="[^"]*"', "", line)
+            source_line = (
+                indent + '  <source type="image/webp" '
+                + f'srcset="{srcset}" sizes="{sizes}">'
+            )
+            if (
+                index >= 2
+                and lines[index - 2].strip().startswith("<picture")
+                and lines[index - 1].strip().startswith("<source")
+            ):
+                lines[index - 1] = source_line
+                lines[index] = image_line
+            else:
+                lines[index:index + 1] = [
+                    indent + '<picture class="responsive-image">',
+                    source_line,
+                    image_line,
+                    indent + "</picture>",
+                ]
+            matches += 1
         if matches != 1:
             raise RuntimeError(f"Esperada uma imagem estática para {key}, encontradas: {matches}")
         html = "\n".join(lines) + "\n"
