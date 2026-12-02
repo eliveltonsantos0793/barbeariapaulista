@@ -77,3 +77,15 @@ A Etapa 04 foi ampliada para que o mesmo modelo possa ser personalizado para uma
 - O modo demonstrativo permanece como padrão no repositório público e não transmite dados.
 - Antes de publicar para um cliente, substituir todos os ativos e conteúdos fictícios, obter autorização para os dados e imagens, revisar privacidade/consentimento e testar em dispositivos reais.
 
+
+
+## Etapa 05 — galeria, avaliações e navegação
+
+- Galeria e depoimentos são renderizados a partir dos arrays centralizados em `js/data.js`.
+- Os carrosséis mantêm rolagem horizontal nativa, compatível com gesto de toque e arraste.
+- Os controles anterior/próximo navegam um item por vez, atualizam o indicador de posição e ficam desativados nos limites.
+- Os próprios trilhos podem receber foco e navegar por teclado com as setas esquerda/direita e as teclas Home/End.
+- Os controles têm área mínima de 48 × 48 px para facilitar o toque em dispositivos móveis.
+- Os depoimentos e nomes são fictícios e identificados visualmente como demonstrativos. Não são exibidas estrelas, notas ou classificações que possam ser confundidas com avaliações reais.
+- Não há rolagem automática. A navegação permanece sob controle do visitante.
+- **Pendente de homologação:** validar toque/arraste, botões, indicadores, limites, teclado e responsividade em celular, tablet e computador; conferir ausência de erros no console.
