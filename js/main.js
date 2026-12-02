@@ -47,6 +47,28 @@ function closeMenu() {
   menuButton.setAttribute("aria-label", "Abrir menu");
 }
 
+function applyResponsiveImages() {
+  document.querySelectorAll("[data-responsive-image]").forEach(image => {
+    const config = siteData.images?.[image.dataset.responsiveImage];
+    if (!config) return;
+
+    image.src = config.src;
+    image.width = config.width;
+    image.height = config.height;
+    image.sizes = config.sizes || "100vw";
+
+    const candidates = Array.isArray(config.sources) ? config.sources : [];
+    const validCandidates = candidates.filter(source => source.src && Number(source.width) > 0);
+    if (validCandidates.length) {
+      image.srcset = validCandidates
+        .map(source => `${source.src} ${Number(source.width)}w`)
+        .join(", ");
+    } else {
+      image.removeAttribute("srcset");
+    }
+  });
+}
+
 function populateIdentity() {
   document.querySelectorAll("[data-site-name]").forEach(element => {
     element.textContent = siteData.name.toLocaleUpperCase("pt-BR");
