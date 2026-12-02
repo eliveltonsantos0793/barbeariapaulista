@@ -28,6 +28,18 @@
   --color-copy-dark: #62594e;
   --color-caption-dark: #786e60;
   --color-white: #fff;
+  --color-gold-tint: rgba(177, 138, 82, .12);
+  --color-ink-glass: rgba(23, 21, 18, .72);
+  --color-ink-glass-strong: rgba(23, 21, 18, .96);
+  --color-ink-glass-solid: rgba(23, 21, 18, .98);
+  --color-charcoal-glass: rgba(36, 33, 29, .35);
+  --color-brown-border: rgba(89, 67, 51, .4);
+  --color-black-soft: rgba(0, 0, 0, .8);
+  --color-ivory-hairline-soft: rgba(242, 234, 220, .1);
+  --color-hero-bottom: rgba(18, 16, 13, .55);
+  --color-hero-mobile-strong: rgba(18, 16, 13, .97);
+  --color-hero-mobile-mid: rgba(18, 16, 13, .72);
+  --color-hero-mobile-soft: rgba(18, 16, 13, .35);
   --font-heading: "Playfair Display", Georgia, serif;
   --font-body: "DM Sans", Arial, sans-serif;
   --container-width: 1160px;
