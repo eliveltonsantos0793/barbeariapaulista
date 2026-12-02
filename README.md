@@ -2,7 +2,7 @@
 
 Site demonstrativo de uma barbearia com identidade genérica, estética clássica e elegante e conteúdo inteiramente ilustrativo.
 
-> Este projeto não representa nem anuncia um estabelecimento real. Não há autorização para utilizar nome, imagens ou informações de terceiros. Serviços, preços, horários e depoimentos são fictícios. O agendamento é apenas uma simulação: não envia mensagens nem reserva horários.
+> Este projeto não representa nem anuncia um estabelecimento real. Não há autorização para utilizar nome, imagens ou informações de terceiros. Serviços, preços, horários e depoimentos são fictícios. O modo público permanece em simulação e não envia mensagens nem reserva horários.
 
 ## Tecnologias
 
@@ -16,9 +16,9 @@ Site demonstrativo de uma barbearia com identidade genérica, estética clássic
 - `css/colors.css`: paleta de cores e tokens visuais
 - `css/style.css`: estilos e componentes
 - `css/responsive.css`: layout responsivo e acessibilidade de movimento
-- `js/data.js`: fonte única de dados demonstrativos
+- `js/data.js`: fonte única de dados da empresa, serviços e configuração do agendamento
 - `js/components.js`: renderização dos serviços, horários, galeria e avaliações
-- `js/main.js`: interações, seleção de serviços, cálculo e simulação de agendamento
+- `js/main.js`: interações, seleção de serviços, cálculo e fluxo de agendamento configurável
 - `assets/images/`: imagens ilustrativas do projeto
 
 ## Executar localmente
@@ -62,3 +62,18 @@ Os dados editáveis estão centralizados em `js/data.js`. Só configure número 
 - Em 02/12/2026, o usuário confirmou que os recursos da Etapa 04 estão funcionando corretamente.
 - A validação cobre a implementação demonstrativa de seleção, resumo, remoção, limpeza e regras de incompatibilidade entre serviços.
 - Permanecem fora desta validação as pendências independentes da Etapa 03.
+
+
+## Etapa 04 — preparação para reutilização comercial
+
+A Etapa 04 foi ampliada para que o mesmo modelo possa ser personalizado para uma empresa real sem reescrever a lógica:
+
+- Dados de identidade, contato, imagens, horários e serviços permanecem centralizados em `js/data.js`.
+- `siteData.booking.mode` controla o fluxo: `"demo"` mantém a simulação (padrão) e `"whatsapp"` ativa a solicitação comercial.
+- Para uso por um cliente, configure somente após autorização: nome, descrição, telefone comercial com código do país (somente dígitos, por exemplo 55 + DDD + número), endereço, horários, serviços, preços, imagens e textos.
+- No modo WhatsApp, o visitante seleciona um ou mais serviços, informa nome, data e horário pretendidos e abre uma conversa `wa.me` com a mensagem preenchida. O visitante ainda precisa enviar a mensagem.
+- O site não consulta disponibilidade, não bloqueia horários e não confirma reservas. A empresa deve responder e confirmar manualmente pelo WhatsApp.
+- Sem número válido ou sem ativação explícita do modo `"whatsapp"`, nenhuma conversa é aberta.
+- O modo demonstrativo permanece como padrão no repositório público e não transmite dados.
+- Antes de publicar para um cliente, substituir todos os ativos e conteúdos fictícios, obter autorização para os dados e imagens, revisar privacidade/consentimento e testar em dispositivos reais.
+
