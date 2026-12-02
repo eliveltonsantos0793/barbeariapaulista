@@ -119,9 +119,13 @@
       <div class="container">
         <div class="section-heading">
           <div><p class="eyebrow">UM OLHAR DE PERTO</p><h2>Detalhes que <em>inspiram</em></h2></div>
-          <div class="carousel-controls"><button class="carousel-btn" type="button" data-scroll="gallery-track" data-direction="-1" aria-label="Imagens anteriores">←</button><button class="carousel-btn" type="button" data-scroll="gallery-track" data-direction="1" aria-label="Próximas imagens">→</button></div>
+          <div class="carousel-controls" aria-label="Controles da galeria">
+            <span class="carousel-status" data-carousel-status="gallery-track" aria-live="polite">Item 1 de 3</span>
+            <button class="carousel-btn" type="button" data-scroll="gallery-track" data-direction="-1" aria-label="Imagem anterior">←</button>
+            <button class="carousel-btn" type="button" data-scroll="gallery-track" data-direction="1" aria-label="Próxima imagem">→</button>
+          </div>
         </div>
-        <div class="gallery-track horizontal-track" id="gallery-track" aria-label="Galeria de imagens ilustrativas"></div>
+        <div class="gallery-track horizontal-track" id="gallery-track" role="region" aria-roledescription="carrossel" aria-label="Galeria de imagens ilustrativas. Use as setas do teclado para navegar." tabindex="0"></div>
         <p class="demo-caption">Imagens ilustrativas utilizadas nesta demonstração.</p>
       </div>
     </section>
@@ -130,10 +134,14 @@
       <div class="container">
         <div class="section-heading">
           <div><p class="eyebrow">EXPERIÊNCIAS</p><h2>Palavras que <em>inspiram</em></h2></div>
-          <div class="carousel-controls"><button class="carousel-btn" type="button" data-scroll="review-track" data-direction="-1" aria-label="Avaliações anteriores">←</button><button class="carousel-btn" type="button" data-scroll="review-track" data-direction="1" aria-label="Próximas avaliações">→</button></div>
+          <div class="carousel-controls" aria-label="Controles dos depoimentos demonstrativos">
+            <span class="carousel-status" data-carousel-status="review-track" aria-live="polite">Item 1 de 3</span>
+            <button class="carousel-btn" type="button" data-scroll="review-track" data-direction="-1" aria-label="Depoimento anterior">←</button>
+            <button class="carousel-btn" type="button" data-scroll="review-track" data-direction="1" aria-label="Próximo depoimento">→</button>
+          </div>
         </div>
-        <div class="review-track horizontal-track" id="review-track"></div>
-        <p class="demo-caption">Depoimentos fictícios, criados exclusivamente para demonstrar o layout.</p>
+        <div class="review-track horizontal-track" id="review-track" role="region" aria-roledescription="carrossel" aria-label="Depoimentos fictícios demonstrativos. Use as setas do teclado para navegar." tabindex="0"></div>
+        <p class="demo-caption">Todos os textos e nomes desta seção são fictícios. Não representam clientes, avaliações ou experiências reais.</p>
       </div>
     </section>
 
