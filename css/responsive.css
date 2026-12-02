@@ -114,3 +114,15 @@
   .theme-toggle { min-height: 42px; gap: .3rem; padding-inline: .55rem; font-size: .62rem; }
   .header-inner { gap: .55rem; }
 }
+
+
+/* Cabeçalho fixo em dispositivos móveis — Etapa 08 */
+@media (max-width: 720px) {
+  .site-header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 100;
+  }
+}
