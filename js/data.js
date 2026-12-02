@@ -4,12 +4,11 @@ export const siteData = {
   tagline: "Tradição & cuidado",
   description: "Uma experiência demonstrativa de barbearia clássica.",
   contact: {
-    whatsapp: "", // Somente preencher com número autorizado pelo responsável.
+    whatsapp: "",
     address: "",
     mapsUrl: ""
   },
-  // Configuração central das imagens. As variantes WebP são selecionadas pelo navegador;
-  // os PNGs originais permanecem como fallback.
+  // Variantes WebP selecionadas pelo navegador; PNGs preservados como fallback.
   images: {
     hero: {
       src: "assets/images/hero.png",
@@ -39,12 +38,12 @@ export const siteData = {
     { days: "Domingo e segunda", time: "Fechado" }
   ],
   services: [
-    { id: "corte", name: "Corte clássico", description: "Corte personalizado com tesoura ou máquina e finalização.", price: 55, duration: "40 min", label: "Clássico" },
-    { id: "degrade", name: "Degradê", description: "Transição precisa e acabamento cuidadoso.", price: 65, duration: "50 min", label: "Precisão" },
-    { id: "barba", name: "Barba tradicional", description: "Desenho, toalha quente e finalização.", price: 45, duration: "30 min", label: "Tradição" },
-    { id: "combo", name: "Cabelo & barba", description: "Uma combinação completa para renovar o visual.", price: 90, duration: "1h10", label: "Experiência" },
-    { id: "acabamento", name: "Acabamento", description: "Manutenção de contornos e detalhes.", price: 25, duration: "15 min", label: "Detalhes" },
-    { id: "sobrancelha", name: "Sobrancelha", description: "Limpeza e alinhamento natural.", price: 20, duration: "15 min", label: "Cuidado" }
+    { id: "corte", name: "Corte clássico", description: "Corte personalizado com tesoura ou máquina e finalização.", price: 55, duration: "40 min", label: "Clássico", conflictsWith: ["combo"] },
+    { id: "degrade", name: "Degradê", description: "Transição precisa e acabamento cuidadoso.", price: 65, duration: "50 min", label: "Precisão", conflictsWith: ["combo"] },
+    { id: "barba", name: "Barba tradicional", description: "Desenho, toalha quente e finalização.", price: 45, duration: "30 min", label: "Tradição", conflictsWith: ["combo"] },
+    { id: "combo", name: "Cabelo & barba", description: "Uma combinação completa para renovar o visual.", price: 90, duration: "1h10", label: "Experiência", conflictsWith: ["corte", "degrade", "barba"] },
+    { id: "acabamento", name: "Acabamento", description: "Manutenção de contornos e detalhes.", price: 25, duration: "15 min", label: "Detalhes", conflictsWith: [] },
+    { id: "sobrancelha", name: "Sobrancelha", description: "Limpeza e alinhamento natural.", price: 20, duration: "15 min", label: "Cuidado", conflictsWith: [] }
   ],
   gallery: [
     { image: "assets/images/ambiente.png", width: 1408, height: 768, alt: "Ambiente de barbearia ilustrativo", caption: "Ambiente & atmosfera", sizes: "(max-width: 720px) 78vw, (max-width: 1024px) 48vw, 32vw", sources: [{ src: "assets/images/ambiente-480.webp", width: 480 }, { src: "assets/images/ambiente-960.webp", width: 960 }, { src: "assets/images/ambiente-1408.webp", width: 1408 }] },
