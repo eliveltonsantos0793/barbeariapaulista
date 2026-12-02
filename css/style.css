@@ -162,3 +162,16 @@ h1 em, h2 em { color: var(--color-gold-light); font-weight: 500; }
 .booking-fields input { width: 100%; min-height: 46px; padding: .7rem .8rem; border: 1px solid var(--color-line); border-radius: 2px; background: var(--color-ink); color: var(--color-ivory); font: inherit; color-scheme: dark; }
 .booking-fields input:focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 2px; }
 #booking-form .dialog-confirm { width: 100%; }
+
+
+/* Etapa 05 — carrosséis acessíveis e indicadores */
+.carousel-controls { align-items: center; }
+.carousel-status { min-width: 4.5rem; color: var(--color-caption-dark); font-size: .72rem; font-variant-numeric: tabular-nums; text-align: right; }
+.carousel-btn { width: 48px; height: 48px; flex: 0 0 48px; touch-action: manipulation; }
+.carousel-btn:disabled { opacity: .35; cursor: not-allowed; }
+.carousel-btn:disabled:hover { background: transparent; color: var(--color-wood); }
+.horizontal-track { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-gutter: stable; }
+.horizontal-track:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 5px; }
+.gallery-slide, .review-card { scroll-snap-stop: always; }
+.review-demo-label { display: inline-flex; align-items: center; min-height: 28px; padding: .3rem .55rem; border: 1px solid var(--color-gold); color: var(--color-gold-light); font-size: .58rem; font-weight: 700; letter-spacing: .12em; }
+.review-card blockquote { margin-top: 1.2rem; }
