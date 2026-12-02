@@ -179,6 +179,62 @@ function submitBookingRequest(event) {
   showToast("WhatsApp aberto com sua solicitação. Envie a mensagem para concluir.");
 }
 
+function getCarouselItems(track) {
+  return Array.from(track.children);
+}
+
+function getActiveCarouselIndex(track) {
+  const items = getCarouselItems(track);
+  if (!items.length) return 0;
+  return items.reduce((bestIndex, item, index) => {
+    const itemLeft = item.offsetLeft - track.offsetLeft;
+    const bestLeft = items[bestIndex].offsetLeft - track.offsetLeft;
+    return Math.abs(itemLeft - track.scrollLeft) < Math.abs(bestLeft - track.scrollLeft) ? index : bestIndex;
+  }, 0);
+}
+
+function updateCarouselControls(track) {
+  const items = getCarouselItems(track);
+  if (!items.length) return;
+  const activeIndex = getActiveCarouselIndex(track);
+  const status = document.querySelector('[data-carousel-status="' + track.id + '"]');
+  if (status) status.textContent = 'Item ' + (activeIndex + 1) + ' de ' + items.length;
+  document.querySelectorAll('[data-scroll="' + track.id + '"]').forEach(button => {
+    const direction = Number(button.dataset.direction || 1);
+    button.disabled = direction < 0 ? activeIndex === 0 : activeIndex === items.length - 1;
+  });
+}
+
+function moveCarousel(track, direction, destination = null) {
+  const items = getCarouselItems(track);
+  if (!items.length) return;
+  const current = getActiveCarouselIndex(track);
+  const next = destination === null
+    ? Math.max(0, Math.min(items.length - 1, current + direction))
+    : Math.max(0, Math.min(items.length - 1, destination));
+  track.scrollTo({
+    left: items[next].offsetLeft - track.offsetLeft,
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  });
+  updateCarouselControls(track);
+}
+
+function setupCarousels() {
+  document.querySelectorAll('.horizontal-track').forEach(track => {
+    track.addEventListener('scroll', () => updateCarouselControls(track), { passive: true });
+    track.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        moveCarousel(track, event.key === 'ArrowRight' ? 1 : -1);
+      } else if (event.key === 'Home' || event.key === 'End') {
+        event.preventDefault();
+        moveCarousel(track, 0, event.key === 'Home' ? 0 : getCarouselItems(track).length - 1);
+      }
+    });
+    updateCarouselControls(track);
+  });
+}
+
 function closeMenu() {
   if (!navigation || !menuButton) return;
   navigation.classList.remove("is-open");
@@ -248,7 +304,7 @@ document.addEventListener("click", event => {
   if (scrollButton) {
     const track = document.getElementById(scrollButton.dataset.scroll);
     const direction = Number(scrollButton.dataset.direction || 1);
-    if (track) track.scrollBy({ left: direction * Math.max(280, track.clientWidth * .8), behavior: "smooth" });
+    if (track) moveCarousel(track, direction);
   }
 });
 
@@ -269,4 +325,5 @@ renderServices();
 renderHours();
 renderGallery();
 renderTestimonials();
+setupCarousels();
 updateSelection();
