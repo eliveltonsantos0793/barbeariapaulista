@@ -20,10 +20,25 @@ export function renderServices(selectedIds = new Set()) {
         <p>${escapeHTML(service.description)}</p>
         <div class="service-bottom">
           <div><span class="service-price">${formatPrice(service.price)}</span><small class="service-duration">${escapeHTML(service.duration)}</small></div>
-          <button class="select-service" type="button" data-select-service="${id}" aria-pressed="${selected}" aria-label="${selected ? "Remover" : "Selecionar"} ${name}">${selected ? "✓" : "+"}</button>
+          <button class="select-service" type="button" data-select-service="${id}" aria-pressed="${selected}" aria-label="${selected ? "Remover" : "Selecionar"} ${name} ${selected ? "da seleção" : ""}">${selected ? "✓" : "+"}</button>
         </div>
       </article>`;
   }).join("");
+}
+
+export function renderSelectedServices(selectedServices = []) {
+  const target = document.querySelector("#selected-services");
+  const count = document.querySelector("#selection-count");
+  if (!target || !count) return;
+
+  const total = selectedServices.length;
+  count.textContent = `${total} ${total === 1 ? "serviço selecionado" : "serviços selecionados"}`;
+  target.innerHTML = selectedServices.map(service => `
+    <div class="selected-service-item">
+      <span>${escapeHTML(service.name)} <strong>${formatPrice(service.price)}</strong></span>
+      <button class="remove-selected" type="button" data-remove-service="${escapeHTML(service.id)}" aria-label="Remover ${escapeHTML(service.name)} da seleção">Remover</button>
+    </div>
+  `).join("");
 }
 
 export function renderHours() {
