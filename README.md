@@ -32,20 +32,13 @@ Os dados editáveis estão centralizados em `js/data.js`. Só configure número 
 
 ## Etapa 03 — imagens e desempenho
 
-- A imagem principal mantém carregamento prioritário (`loading="eager"` e `fetchpriority="high"`).
+- A imagem principal mantém carregamento prioritário (\`loading="eager"\` e \`fetchpriority="high"\`).
 - Imagens abaixo da primeira dobra usam carregamento tardio, decodificação assíncrona e prioridade baixa.
-- As dimensões intrínsecas (1376 × 768 para o Hero e 1408 × 768 para as demais imagens) foram declaradas para reduzir mudanças de layout durante o carregamento.
-- **Pendente:** conversão dos PNGs para WebP/AVIF e geração dos arquivos candidatos de `srcset`. Os atributos `sizes` e a estrutura de configuração já estão preparados, mas os arrays de variantes ainda estão vazios.
-- **Pendente:** confirmar origem e licença de uso das imagens antes de uma publicação pública.
-
-A otimização de carregamento no HTML foi aplicada, mas a etapa de otimização dos próprios arquivos de imagem ainda não está concluída.
-
-
-### Preparação para imagens responsivas
-
-- Os quatro PNGs originais permanecem como fallback e não foram substituídos.
-- Os caminhos das imagens principais estão centralizados em `js/data.js`, junto com dimensões e atributos `sizes`.
-- As galerias também possuem `sizes` configurados conforme o espaço estimado no layout.
-- Os arrays `sources` estão preparados para receber arquivos WebP/AVIF com suas larguras reais. Enquanto estiverem vazios, nenhum `srcset` é emitido e o navegador utiliza o PNG original.
-- `js/main.js` aplica a configuração às imagens estáticas; `js/components.js` gera os atributos da galeria.
-- **Pendente:** gerar as variantes otimizadas, preencher `sources` com caminhos e larguras reais e validar a seleção no navegador. A otimização dos arquivos ainda não está concluída.
+- Dimensões intrínsecas verificadas: Hero 1376 × 768; demais imagens 1408 × 768.
+- Os quatro PNGs originais foram preservados como fallback.
+- Foram geradas 12 variantes WebP: 480 px, 960 px e largura nativa para cada imagem.
+- As imagens estáticas possuem \`srcset\` e \`sizes\` diretamente no HTML; as imagens da galeria recebem esses atributos a partir de \`js/data.js\` e \`js/components.js\`.
+- O navegador baixa a variante adequada, não todas as variantes. A soma dos quatro candidatos WebP de largura nativa é 389.556 bytes, contra 6.670.496 bytes dos PNGs originais (redução aproximada de 94,2% nesse comparativo).
+- A soma de todos os 12 arquivos WebP é 691.994 bytes; esse total não representa o peso baixado por uma visita, pois o navegador seleciona somente um candidato por imagem.
+- O utilitário \`scripts/optimize-images.py\` e o workflow \`.github/workflows/optimize-images.yml\` são ferramentas de desenvolvimento para regenerar os arquivos; não são dependências nem código executado pelo site.
+- **Pendente:** confirmar a origem e a licença de uso das imagens e realizar testes reais no navegador, incluindo seleção de candidatos, carregamento, responsividade e métricas de desempenho. A publicação na Hostinger permanece não autorizada.
