@@ -114,3 +114,18 @@
   .theme-toggle { min-height: 42px; gap: .3rem; padding-inline: .55rem; font-size: .62rem; }
   .header-inner { gap: .55rem; }
 }
+
+
+/* Cabeçalho flutuante e persistente — Etapa 08 */
+@media (max-width: 720px) {
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    background: var(--color-ink-glass-soft);
+    border-bottom: 1px solid var(--color-ivory-hairline);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 28px var(--color-black-shadow);
+  }
+}
