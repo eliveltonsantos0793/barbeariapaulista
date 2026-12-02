@@ -43,3 +43,10 @@
 - Ao fechar o diálogo, devolver foco ao acionador; preferir comportamento nativo de `dialog` em vez de implementar focus trap manual.
 - Menu móvel deve fechar por Escape, clique externo, navegação e mudança para viewport desktop.
 - Testar telas estreitas sem introduzir overflow horizontal indevido.
+
+
+### Cartão de compartilhamento social
+- Manter o cartão em `assets/images/social-card.svg` com dimensões 1200 × 630 e conteúdo genérico/demonstrativo.
+- Manter `og:image` e `twitter:image` apontando para a imagem pública versionada no repositório enquanto não houver domínio de hospedagem aprovado.
+- Não inventar URL canônica ou domínio próprio.
+- Validar a compatibilidade real das prévias nas plataformas antes de considerar a etapa homologada; se SVG não for aceito, preparar variante PNG/JPEG e atualizar os metadados.
