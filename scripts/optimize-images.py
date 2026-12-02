@@ -62,7 +62,7 @@ def update_object(text, key, filename, result):
     pattern = (
         rf'({re.escape(key)}:\s*\{{\s*src:\s*"{re.escape("assets/images/" + filename)}",'
         rf'\s*width:\s*)\d+(,\s*height:\s*)\d+'
-        rf'([\s\S]*?\bsources:\s*)\[\]'
+        rf'([\s\S]*?\bsources:\s*)\[[^\]]*\]'
     )
     replacement = (
         rf'\g<1>{result["width"]}\g<2>{result["height"]}\g<3>'
@@ -77,7 +77,7 @@ def update_gallery_item(text, filename, result):
     pattern = (
         rf'(image:\s*"{re.escape("assets/images/" + filename)}",'
         rf'\s*width:\s*)\d+(,\s*height:\s*)\d+'
-        rf'([^}}]*?\bsources:\s*)\[\]'
+        rf'([^}}]*?\bsources:\s*)\[[^\]]*\]'
     )
     replacement = (
         rf'\g<1>{result["width"]}\g<2>{result["height"]}\g<3>'
