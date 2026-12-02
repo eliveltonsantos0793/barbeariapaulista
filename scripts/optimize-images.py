@@ -11,6 +11,7 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE_DIR = ROOT / "assets" / "images"
 DATA_FILE = ROOT / "js" / "data.js"
+HTML_FILE = ROOT / "index.html"
 
 SOURCES = {
     "hero": "hero.png",
@@ -102,6 +103,30 @@ def main():
     data = update_gallery_item(data, "corte.png", results["corte.png"])
     data = update_gallery_item(data, "barba.png", results["barba.png"])
     DATA_FILE.write_text(data, encoding="utf-8")
+
+    html = HTML_FILE.read_text(encoding="utf-8")
+    static_images = {
+        "hero": results["hero.png"],
+        "experienceMain": results["corte.png"],
+        "experienceDetail": results["barba.png"],
+    }
+    for key, result in static_images.items():
+        marker = f'data-responsive-image="{key}"'
+        srcset = ", ".join(
+            f'{item["src"]} {item["width"]}w' for item in result["sources"]
+        )
+        lines = html.splitlines()
+        matches = 0
+        for index, line in enumerate(lines):
+            if marker in line:
+                line = re.sub(r'\s+srcset="[^"]*"', "", line)
+                line = line.replace(">", f' srcset="{srcset}">', 1)
+                lines[index] = line
+                matches += 1
+        if matches != 1:
+            raise RuntimeError(f"Esperada uma imagem estática para {key}, encontradas: {matches}")
+        html = "\n".join(lines) + "\n"
+    HTML_FILE.write_text(html, encoding="utf-8")
 
     for filename, result in results.items():
         widths = ", ".join(f'{item["width"]}w' for item in result["sources"])
