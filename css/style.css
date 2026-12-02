@@ -1,5 +1,3 @@
-@import url("./colors.css");
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 86px; }
 body { margin: 0; background: var(--color-ink); color: var(--color-ivory); font-family: var(--font-body); line-height: 1.65; -webkit-font-smoothing: antialiased; }
@@ -130,3 +128,5 @@ h1 em, h2 em { color: var(--color-gold-light); font-weight: 500; }
 .booking-dialog small { display: block; margin-top: 1rem; color: var(--color-ivory-muted); font-size: .65rem; }
 .toast { position: fixed; z-index: 50; right: 1rem; bottom: 1rem; max-width: min(360px, calc(100% - 2rem)); padding: .9rem 1.1rem; border: 1px solid var(--color-gold); background: var(--color-charcoal); color: var(--color-ivory); font-size: .78rem; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all var(--transition); }
 .toast.is-visible { opacity: 1; transform: translateY(0); }
+
+.service-duration { display: block; color: var(--color-ivory-muted); }
