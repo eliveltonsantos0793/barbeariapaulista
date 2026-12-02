@@ -163,8 +163,18 @@
     <h2 id="dialog-title">Agendamento <em>demonstrativo</em></h2>
     <p id="dialog-message">Esta é uma prévia da experiência de agendamento. Nenhuma mensagem será enviada e nenhum horário será reservado.</p>
     <div class="dialog-summary" id="dialog-summary"></div>
-    <button class="button dialog-confirm" type="button">Entendi</button>
-    <small>Não há integração com WhatsApp nem reserva real nesta versão.</small>
+    <form id="booking-form">
+      <div class="booking-fields" data-booking-fields hidden>
+        <label for="booking-name">Seu nome</label>
+        <input id="booking-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+        <label for="booking-date">Data pretendida</label>
+        <input id="booking-date" name="date" type="date" required>
+        <label for="booking-time">Horário pretendido</label>
+        <input id="booking-time" name="time" type="time" required>
+      </div>
+      <button class="button dialog-confirm" type="submit">Concluir simulação</button>
+    </form>
+    <small id="booking-note">Modo demonstrativo: nenhum dado será enviado e nenhuma reserva será realizada.</small>
   </dialog>
   <div class="toast" role="status" aria-live="polite"></div>
 </body>
