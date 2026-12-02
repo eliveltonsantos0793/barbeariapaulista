@@ -65,3 +65,21 @@
 @media (max-width: 420px) {
   .carousel-btn { width: 48px; height: 48px; }
 }
+
+
+/* Etapa 06 — acessibilidade e telas estreitas */
+@media (max-width: 360px) {
+  .container { width: calc(100% - 1.5rem); }
+  .header-inner { gap: .75rem; }
+  .brand { min-width: 0; gap: .5rem; }
+  .brand-name { font-size: .64rem; letter-spacing: .1em; }
+  .hero-content { padding-top: 8rem; }
+  .booking-dialog { width: calc(100% - 1rem); max-height: calc(100% - 1rem); overflow-y: auto; padding: 2rem 1rem 1.25rem; }
+  .booking-dialog h2 { font-size: clamp(1.8rem, 9vw, 2.3rem); }
+  .selected-service-item { align-items: flex-start; flex-wrap: wrap; }
+}
+.menu-toggle { min-width: 44px; min-height: 44px; }
+.dialog-close { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+@media (forced-colors: active) {
+  :where(button, a, [tabindex="0"]):focus-visible { outline: 2px solid Highlight; }
+}
