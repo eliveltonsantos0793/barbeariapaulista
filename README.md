@@ -1,6 +1,8 @@
-# Barbearia — projeto demonstrativo
+# Barbearia Paulista — projeto demonstrativo
 
-Site demonstrativo de uma barbearia com identidade genérica, estética clássica e elegante e conteúdo inteiramente ilustrativo.
+Site demonstrativo de barbearia com identidade visual clássica e elegante, desenvolvido em HTML5, CSS3 e JavaScript puro. O projeto apresenta uma experiência responsiva com catálogo de serviços, seleção demonstrativa, galeria, avaliações ilustrativas, navegação acessível e alternância entre temas claro e escuro.
+
+O repositório é publicado como site estático no GitHub Pages: https://eliveltonsantos0793.github.io/barbeariapaulista/.
 
 > Este projeto não representa nem anuncia um estabelecimento real. Não há autorização para utilizar nome, imagens ou informações de terceiros. Serviços, preços, horários e depoimentos são fictícios. O modo público permanece em simulação e não envia mensagens nem reserva horários.
 
@@ -12,18 +14,31 @@ Site demonstrativo de uma barbearia com identidade genérica, estética clássic
 
 ## Estrutura
 
-- `index.html`: estrutura da página
-- `css/colors.css`: paleta de cores e tokens visuais
-- `css/style.css`: estilos e componentes
-- `css/responsive.css`: layout responsivo e acessibilidade de movimento
-- `js/data.js`: fonte única de dados da empresa, serviços e configuração do agendamento
+- `index.html`: página inicial e estrutura das seções
+- `privacidade.html`: página independente de Segurança e Privacidade
+- `css/colors.css`: paleta, tokens visuais e variáveis dos temas
+- `css/style.css`: estilos globais e componentes
+- `css/responsive.css`: layout responsivo, acessibilidade e cabeçalho fixo no mobile
+- `css/privacy.css`: estilos específicos da página de Segurança e Privacidade
+- `js/data.js`: fonte central dos dados da empresa demonstrativa, serviços, imagens e configuração do agendamento
 - `js/components.js`: renderização dos serviços, horários, galeria e avaliações
-- `js/main.js`: interações, seleção de serviços, cálculo e fluxo de agendamento configurável
-- `assets/images/`: imagens ilustrativas do projeto
+- `js/main.js`: interações da página inicial, seleção de serviços, cálculo, carrosséis e fluxo de agendamento configurável
+- `js/theme.js`: alternância de tema, atualização dos controles e persistência local da preferência
+- `assets/`: favicon, cartão de compartilhamento e imagens ilustrativas (PNG e variantes WebP)
+- `scripts/`: utilitários de desenvolvimento para otimização de imagens
+- `.github/workflows/`: automação de desenvolvimento para regenerar imagens otimizadas
 
 ## Executar localmente
 
-Por utilizar módulos JavaScript, abra a pasta com um servidor HTTP local (por exemplo, Live Server no VS Code) e acesse o endereço fornecido pelo servidor. Não é necessário instalar dependências ou executar um processo de build.
+Por utilizar módulos JavaScript nativos, execute o projeto por um servidor HTTP local; abrir `index.html` diretamente com `file://` pode impedir o carregamento dos módulos.
+
+Uma opção é usar o Python já instalado no computador:
+
+```bash
+python3 -m http.server 8000
+```
+
+Depois, acesse `http://localhost:8000` no navegador. Também é possível utilizar a extensão Live Server do VS Code. Não é necessário instalar dependências, executar `npm install` ou realizar um processo de build.
 
 ## Personalização futura
 
@@ -150,3 +165,53 @@ A Etapa 04 foi ampliada para que o mesmo modelo possa ser personalizado para uma
 - As pendências de homologação da Etapa 06 permanecem abertas. O relato de dificuldade na prévia do WhatsApp foi registrado como pendência, não como aprovação.
 
 Nenhuma etapa foi declarada homologada nesta auditoria inicial. A Etapa 07 só poderá ser encerrada após os testes técnicos e a validação do usuário, com pendências e limitações explicitamente registradas.
+
+
+## Funcionalidades atuais
+
+- Página inicial responsiva com navegação por seções.
+- Catálogo de serviços carregado a partir de dados centralizados.
+- Seleção de vários serviços, resumo, cálculo demonstrativo do total, remoção individual, limpeza e tratamento de combinações incompatíveis.
+- Janela de agendamento demonstrativo. O modo público padrão não envia dados, não abre uma solicitação comercial e não reserva horários.
+- Fluxo opcional de solicitação pelo WhatsApp, ativável somente após configuração autorizada em `js/data.js`. Mesmo nesse modo, o visitante precisa enviar a mensagem e a empresa deve confirmar a disponibilidade manualmente.
+- Galeria e avaliações demonstrativas com carrosséis horizontais, controles, indicadores e navegação por teclado. Conteúdos e depoimentos são ilustrativos.
+- Página independente de Segurança e Privacidade, acessível pelo rodapé.
+- Alternância entre tema escuro e claro nas páginas inicial e de privacidade. A preferência é salva localmente em `localStorage`, sob a chave `barbearia-theme`; se o armazenamento não estiver disponível, o site utiliza o tema escuro como padrão.
+- No mobile (até 720 px), o cabeçalho da página inicial permanece fixo durante a rolagem, com fundo translúcido e desfoque progressivo quando suportado pelo navegador.
+- Metadados Open Graph e Twitter para compartilhamento. O endereço público da página está definido em `og:url` desde 02/12/2026.
+- Imagens responsivas com variantes WebP e fallback PNG.
+
+## Acessibilidade e comportamento responsivo
+
+O projeto utiliza HTML semântico, rótulos acessíveis, estados `aria-*`, foco visível, controles operáveis por teclado, link para pular ao conteúdo e respeito à preferência do sistema por movimento reduzido. Os carrosséis não avançam automaticamente. O menu móvel pode ser fechado por Escape, clique fora ou seleção de um link.
+
+## Segurança e privacidade
+
+A página `privacidade.html` descreve o comportamento da demonstração pública. Nesta configuração, o site é estático e não possui API, banco de dados próprio, cadastro ou envio de dados para um servidor da aplicação. A seleção e a simulação de agendamento são processadas no navegador; a preferência de tema pode permanecer no armazenamento local do navegador. O site carrega fontes do Google Fonts e é disponibilizado pelo GitHub Pages, serviços que possuem suas próprias políticas.
+
+O conteúdo da página de privacidade não constitui garantia de segurança, certificação, auditoria ou orientação jurídica. Antes de adaptar o projeto para uma empresa real, revise o texto conforme os dados, integrações, responsáveis e medidas efetivamente adotados.
+
+## Tecnologias e dependências
+
+- HTML5 e CSS3.
+- JavaScript moderno com ES Modules nativos.
+- Google Fonts (DM Sans e Playfair Display), carregadas externamente.
+- Imagens PNG e WebP, favicon e cartão social em SVG.
+- Não utiliza frameworks, bibliotecas de interface, gerenciador de pacotes ou etapa de compilação no site.
+
+
+
+## Etapa 08 — segurança, privacidade, temas e cabeçalho mobile
+
+- Criada a página independente `privacidade.html`, com estilos próprios em `css/privacy.css` e acesso pelo rodapé da página inicial.
+- O texto de Segurança e Privacidade foi alinhado ao funcionamento real da versão pública: modo demonstrativo, ausência de backend/banco de dados próprio, uso de Google Fonts e GitHub Pages, e persistência local da preferência de tema. Não declara recursos de segurança ou tratamentos de dados que não estejam implementados.
+- Implementada alternância de tema claro/escuro nas páginas inicial e de privacidade, com lógica compartilhada em `js/theme.js`, tokens de cor em `css/colors.css` e persistência opcional em `localStorage`.
+- Ajustados os links legais do rodapé em telas móveis para melhor distribuição e área de toque.
+- O cabeçalho da página inicial permanece fixo durante a rolagem em telas de até 720 px, com transparência, borda, sombra e desfoque quando suportado. O fallback mantém o fundo translúcido em navegadores sem suporte ao efeito de desfoque.
+- A compatibilidade do cabeçalho foi validada manualmente pelo usuário no Microsoft Edge e no Safari em 02/12/2026. A alternância de temas também foi validada pelo usuário.
+- A implementação preserva HTML5, CSS3 e JavaScript puro, sem frameworks ou dependências novas.
+- **Fora do escopo desta etapa:** implantação na Hostinger. A publicação em outro ambiente exige revisão própria e autorização explícita.
+
+### Revisão da arquitetura
+
+A atualização documental reflete a arquitetura existente: conteúdo e configuração em `js/data.js`, renderização em `js/components.js`, interações da página inicial em `js/main.js`, comportamento de tema em `js/theme.js`, e estilos separados por paleta, componentes, responsividade e página de privacidade. Nenhuma alteração funcional ou dependência nova é introduzida por esta entrega documental.
