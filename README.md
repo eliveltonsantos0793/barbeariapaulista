@@ -39,3 +39,13 @@ Os dados editáveis estão centralizados em `js/data.js`. Só configure número 
 - **Pendente:** confirmar origem e licença de uso das imagens antes de uma publicação pública.
 
 A otimização de carregamento no HTML foi aplicada, mas a etapa de otimização dos próprios arquivos de imagem ainda não está concluída.
+
+
+### Preparação para imagens responsivas
+
+- Os quatro PNGs originais permanecem como fallback e não foram substituídos.
+- Os caminhos das imagens principais estão centralizados em `js/data.js`, junto com dimensões e atributos `sizes`.
+- As galerias também possuem `sizes` configurados conforme o espaço estimado no layout.
+- Os arrays `sources` estão preparados para receber arquivos WebP/AVIF com suas larguras reais. Enquanto estiverem vazios, nenhum `srcset` é emitido e o navegador utiliza o PNG original.
+- `js/main.js` aplica a configuração às imagens estáticas; `js/components.js` gera os atributos da galeria.
+- **Pendente:** gerar as variantes otimizadas, preencher `sources` com caminhos e larguras reais e validar a seleção no navegador. A otimização dos arquivos ainda não está concluída.
