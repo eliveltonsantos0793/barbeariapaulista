@@ -32,13 +32,13 @@ Os dados editáveis estão centralizados em `js/data.js`. Só configure número 
 
 ## Etapa 03 — imagens e desempenho
 
-- A imagem principal mantém carregamento prioritário (\`loading="eager"\` e \`fetchpriority="high"\`).
+- A imagem principal mantém carregamento prioritário (`loading="eager"` e `fetchpriority="high"`).
 - Imagens abaixo da primeira dobra usam carregamento tardio, decodificação assíncrona e prioridade baixa.
 - Dimensões intrínsecas verificadas: Hero 1376 × 768; demais imagens 1408 × 768.
 - Os quatro PNGs originais foram preservados como fallback.
 - Foram geradas 12 variantes WebP: 480 px, 960 px e largura nativa para cada imagem.
-- As imagens estáticas possuem \`srcset\` e \`sizes\` diretamente no HTML; as imagens da galeria recebem esses atributos a partir de \`js/data.js\` e \`js/components.js\`.
+- As imagens estáticas usam `<picture>` com `<source type="image/webp">` e `srcset`/`sizes`, mantendo o PNG no `<img>` como fallback. As imagens da galeria recebem `srcset` e `sizes` a partir de `js/data.js` e `js/components.js`.
 - O navegador baixa a variante adequada, não todas as variantes. A soma dos quatro candidatos WebP de largura nativa é 389.556 bytes, contra 6.670.496 bytes dos PNGs originais (redução aproximada de 94,2% nesse comparativo).
 - A soma de todos os 12 arquivos WebP é 691.994 bytes; esse total não representa o peso baixado por uma visita, pois o navegador seleciona somente um candidato por imagem.
-- O utilitário \`scripts/optimize-images.py\` e o workflow \`.github/workflows/optimize-images.yml\` são ferramentas de desenvolvimento para regenerar os arquivos; não são dependências nem código executado pelo site.
+- O utilitário `scripts/optimize-images.py` e o workflow `.github/workflows/optimize-images.yml` são ferramentas de desenvolvimento para regenerar os arquivos; não são dependências nem código executado pelo site.
 - **Pendente:** confirmar a origem e a licença de uso das imagens e realizar testes reais no navegador, incluindo seleção de candidatos, carregamento, responsividade e métricas de desempenho. A publicação na Hostinger permanece não autorizada.
