@@ -42,3 +42,15 @@ Os dados editáveis estão centralizados em `js/data.js`. Só configure número 
 - A soma de todos os 12 arquivos WebP é 691.994 bytes; esse total não representa o peso baixado por uma visita, pois o navegador seleciona somente um candidato por imagem.
 - O utilitário `scripts/optimize-images.py` e o workflow `.github/workflows/optimize-images.yml` são ferramentas de desenvolvimento para regenerar os arquivos; não são dependências nem código executado pelo site.
 - **Pendente:** confirmar a origem e a licença de uso das imagens e realizar testes reais no navegador, incluindo seleção de candidatos, carregamento, responsividade e métricas de desempenho. A publicação na Hostinger permanece não autorizada.
+
+
+## Etapa 04 — serviços, seleção e agendamento demonstrativo
+
+- A seleção informa a quantidade de serviços escolhidos e apresenta cada item com seu preço.
+- É possível remover itens individualmente ou limpar toda a seleção.
+- O combo “Cabelo & barba” é incompatível com os serviços individuais de corte, degradê e barba na mesma seleção; ao trocar entre essas opções, os itens conflitantes são removidos e o visitante recebe um aviso.
+- Os botões de seleção usam estado acessível com `aria-pressed`, nomes acessíveis e controles nativos operáveis por teclado.
+- Os botões de ação usam o rótulo “Simular agendamento”; o resumo apresenta somente os itens atualmente selecionados.
+- A janela continua sendo uma demonstração local: não envia mensagens, não cria reservas e não se conecta a serviços externos.
+- **Pendente de homologação:** testar os fluxos completos em navegador desktop e móvel, incluindo seleção, conflitos, remoção, limpeza, abertura/fechamento do diálogo e navegação por teclado.
+- As pendências de homologação da Etapa 03 (teste real das imagens responsivas e confirmação de origem/licença) continuam registradas separadamente.
