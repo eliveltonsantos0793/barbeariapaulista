@@ -133,3 +133,23 @@ h1 em, h2 em { color: var(--color-gold-light); font-weight: 500; }
 .toast.is-visible { opacity: 1; transform: translateY(0); }
 
 .service-duration { display: block; color: var(--color-ivory-muted); }
+
+/* Etapa 04 — resumo e gerenciamento da seleção */
+.selection-bar { align-items: flex-start; }
+.selection-details { min-width: 0; flex: 1; }
+.selection-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem 1rem; }
+.selection-heading strong { color: var(--color-ivory); font-size: .78rem; }
+.selected-services { display: grid; gap: .45rem; margin-top: .8rem; }
+.selected-service-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .55rem .7rem; border: 1px solid var(--color-line); background: var(--color-charcoal); color: var(--color-ivory-muted); font-size: .76rem; }
+.selected-service-item strong { margin-left: .45rem; color: var(--color-gold-light); font-weight: 600; }
+.remove-selected, .clear-selection { border: 0; background: transparent; color: var(--color-gold-light); font-size: .7rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.remove-selected { flex: 0 0 auto; }
+.clear-selection { margin-top: .75rem; padding: .25rem 0; }
+.selection-actions { display: flex; min-width: 190px; flex-direction: column; align-items: flex-end; gap: .8rem; }
+.selection-actions .button { white-space: nowrap; }
+.select-service[aria-pressed="true"] { border-color: var(--color-gold); background: var(--color-gold); color: var(--color-ink); }
+.remove-selected:focus-visible, .clear-selection:focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 4px; }
+@media (max-width: 720px) {
+  .selection-bar { align-items: stretch; }
+  .selection-actions { min-width: 0; align-items: stretch; }
+}
