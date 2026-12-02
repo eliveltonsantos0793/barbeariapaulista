@@ -8,8 +8,8 @@ export const siteData = {
     address: "",
     mapsUrl: ""
   },
-  // Configuração central das imagens. As variantes serão preenchidas após a
-  // geração dos arquivos otimizados; enquanto isso, o PNG original é o fallback.
+  // Configuração central das imagens. As variantes WebP são selecionadas pelo navegador;
+  // os PNGs originais permanecem como fallback.
   images: {
     hero: {
       src: "assets/images/hero.png",
