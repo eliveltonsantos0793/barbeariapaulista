@@ -8,6 +8,31 @@ export const siteData = {
     address: "",
     mapsUrl: ""
   },
+  // Configuração central das imagens. As variantes serão preenchidas após a
+  // geração dos arquivos otimizados; enquanto isso, o PNG original é o fallback.
+  images: {
+    hero: {
+      src: "assets/images/hero.png",
+      width: 1376,
+      height: 768,
+      sizes: "100vw",
+      sources: []
+    },
+    experienceMain: {
+      src: "assets/images/corte.png",
+      width: 1408,
+      height: 768,
+      sizes: "(max-width: 720px) 82vw, 38vw",
+      sources: []
+    },
+    experienceDetail: {
+      src: "assets/images/barba.png",
+      width: 1408,
+      height: 768,
+      sizes: "(max-width: 720px) 48vw, 24vw",
+      sources: []
+    }
+  },
   openingHours: [
     { days: "Terça a sexta", time: "09h às 19h" },
     { days: "Sábado", time: "09h às 17h" },
@@ -22,9 +47,9 @@ export const siteData = {
     { id: "sobrancelha", name: "Sobrancelha", description: "Limpeza e alinhamento natural.", price: 20, duration: "15 min", label: "Cuidado" }
   ],
   gallery: [
-    { image: "assets/images/ambiente.png", width: 1408, height: 768, alt: "Ambiente de barbearia ilustrativo", caption: "Ambiente & atmosfera" },
-    { image: "assets/images/corte.png", width: 1408, height: 768, alt: "Cena de corte ilustrativa", caption: "Técnica & precisão" },
-    { image: "assets/images/barba.png", width: 1408, height: 768, alt: "Cena de barba ilustrativa", caption: "Tradição & cuidado" }
+    { image: "assets/images/ambiente.png", width: 1408, height: 768, alt: "Ambiente de barbearia ilustrativo", caption: "Ambiente & atmosfera", sizes: "(max-width: 720px) 78vw, (max-width: 1024px) 48vw, 32vw", sources: [] },
+    { image: "assets/images/corte.png", width: 1408, height: 768, alt: "Cena de corte ilustrativa", caption: "Técnica & precisão", sizes: "(max-width: 720px) 78vw, (max-width: 1024px) 48vw, 32vw", sources: [] },
+    { image: "assets/images/barba.png", width: 1408, height: 768, alt: "Cena de barba ilustrativa", caption: "Tradição & cuidado", sizes: "(max-width: 720px) 78vw, (max-width: 1024px) 48vw, 32vw", sources: [] }
   ],
   testimonials: [
     { name: "Cliente demonstrativo 01", text: "Um ambiente agradável e atenção em cada detalhe. A experiência foi excelente." },
