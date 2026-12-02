@@ -98,3 +98,16 @@ A Etapa 04 foi ampliada para que o mesmo modelo possa ser personalizado para uma
 - A implementação permanece sem rolagem automática e sem estrelas/notas de avaliações.
 - As pendências independentes da Etapa 03 continuam abertas e não são consideradas resolvidas por esta homologação.
 - A Etapa 06 permanece como próxima etapa oficial; seu início deve respeitar a revisão prévia do documento oficial de atualização e da arquitetura aprovada.
+
+
+## Etapa 06 — SEO, acessibilidade e responsividade
+
+- Metadados sociais complementados com locale, nome do site e cartão de resumo. Não foi definido endereço canônico, URL de compartilhamento nem imagem social absoluta porque a URL definitiva e a hospedagem não foram autorizadas/configuradas.
+- Adicionado favicon SVG genérico, sem marca de estabelecimento real.
+- A janela de agendamento declara a relação com seu título e descrição; o resumo dinâmico é anunciado por região viva.
+- O foco retorna ao controle que abriu a janela depois do fechamento, aproveitando o gerenciamento nativo de foco do elemento `dialog`.
+- O menu móvel fecha com Escape, ao clicar fora, ao escolher um link e ao retornar ao layout desktop. Escape devolve o foco ao botão do menu.
+- Reforçados alvos de toque, foco visível em modo de cores forçadas e ajustes para telas muito estreitas.
+- **Pendente de homologação:** testar em navegador real navegação por teclado/leitor de tela, foco, menu, diálogo, metadados, favicon e layout em celular, tablet e desktop. A auditoria estática não substitui testes visuais.
+- Não foi criado sitemap.xml nem robots.txt nesta etapa: a URL pública/canônica ainda não foi definida no escopo autorizado.
+- As pendências independentes da Etapa 03 permanecem abertas.
