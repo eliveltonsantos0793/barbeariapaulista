@@ -3,6 +3,7 @@ import {
   renderServices,
   renderSelectedServices,
   renderHours,
+  renderLocation,
   renderGallery,
   renderTestimonials
 } from "./components.js";
@@ -342,6 +343,7 @@ configureBookingExperience();
 applyResponsiveImages();
 renderServices();
 renderHours();
+renderLocation();
 renderGallery();
 renderTestimonials();
 setupCarousels();

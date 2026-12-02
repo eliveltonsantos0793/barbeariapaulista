@@ -5,7 +5,9 @@ export const siteData = {
   description: "Uma experiência demonstrativa de barbearia clássica.",
   contact: {
     whatsapp: "",
+    // Preencha somente com o endereço autorizado da empresa.
     address: "",
+    // Opcional: URL compartilhada da localização no Google Maps.
     mapsUrl: ""
   },
   // "demo" mantém a simulação. Para um cliente real, use "whatsapp"

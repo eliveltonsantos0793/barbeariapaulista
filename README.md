@@ -215,3 +215,14 @@ O conteúdo da página de privacidade não constitui garantia de segurança, cer
 ### Revisão da arquitetura
 
 A atualização documental reflete a arquitetura existente: conteúdo e configuração em `js/data.js`, renderização em `js/components.js`, interações da página inicial em `js/main.js`, comportamento de tema em `js/theme.js`, e estilos separados por paleta, componentes, responsividade e página de privacidade. Nenhuma alteração funcional ou dependência nova é introduzida por esta entrega documental.
+
+
+## Etapa 09 — localização e como chegar
+
+- Adicionada a seção independente “Onde estamos”, com prévia incorporada do Google Maps e botão “Como chegar”.
+- O botão direciona diretamente ao Google Maps com o endereço da empresa como destino. A configuração também aceita uma URL compartilhada do Google Maps em `siteData.contact.mapsUrl`.
+- O endereço permanece centralizado em `js/data.js`, em `siteData.contact.address`.
+- Enquanto o endereço não estiver configurado, a página demonstrativa exibe uma orientação de configuração e não apresenta um mapa ou destino fictício.
+- O mapa é carregado em iframe com carregamento tardio e título acessível.
+- A seção e a navegação foram adaptadas para telas menores.
+- **Pendente de validação:** conferir visualmente a seção em desktop e celular, validar a prévia do mapa com um endereço autorizado e testar o botão “Como chegar” em navegador/dispositivo real. A versão demonstrativa permanece sem endereço real configurado.
