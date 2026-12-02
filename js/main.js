@@ -28,7 +28,7 @@ function updateSelection() {
 function openBooking() {
   const selected = siteData.services.filter(service => selectedServices.has(service.id));
   const summary = selected.length
-    ? selected.map(item => `• ${item.name} — ${formatPrice(item.price)}`).join("\\n") + `\\nTotal demonstrativo: ${formatPrice(selected.reduce((sum, item) => sum + item.price, 0))}`
+    ? selected.map(item => `• ${item.name} — ${formatPrice(item.price)}`).join("\n") + `\nTotal demonstrativo: ${formatPrice(selected.reduce((sum, item) => sum + item.price, 0))}`
     : "Nenhum serviço selecionado. Você pode explorar o cardápio e montar uma combinação.";
   document.querySelector("#dialog-summary").textContent = summary;
   closeMenu();
@@ -56,6 +56,8 @@ function populateIdentity() {
   });
   document.title = `${siteData.name} — ${siteData.tagline}`;
   document.querySelector('meta[name="description"]')?.setAttribute("content", siteData.description);
+  document.querySelector('meta[property="og:title"]')?.setAttribute("content", `${siteData.name} — ${siteData.tagline}`);
+  document.querySelector('meta[property="og:description"]')?.setAttribute("content", siteData.description);
 }
 
 menuButton?.addEventListener("click", () => {
