@@ -53,3 +53,15 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Etapa 05 — controles de carrossel em telas menores */
+@media (max-width: 720px) {
+  .carousel-controls { width: 100%; justify-content: flex-end; gap: .65rem; }
+  .carousel-status { margin-right: auto; text-align: left; }
+  .gallery-track, .review-track { scroll-padding-inline: .1rem; }
+  .gallery-track figure { min-height: 300px; }
+  .review-card { min-height: 260px; }
+}
+@media (max-width: 420px) {
+  .carousel-btn { width: 48px; height: 48px; }
+}
