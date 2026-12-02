@@ -102,7 +102,7 @@ A Etapa 04 foi ampliada para que o mesmo modelo possa ser personalizado para uma
 
 ## Etapa 06 — SEO, acessibilidade e responsividade
 
-- Metadados sociais complementados com locale, nome do site e cartão de resumo. Não foi definido endereço canônico, URL de compartilhamento nem imagem social absoluta porque a URL definitiva e a hospedagem não foram autorizadas/configuradas.
+- Metadados sociais incluem locale, nome do site, título, descrição e imagem Open Graph/Twitter. A imagem `assets/images/social-card.svg` foi criada em 1200 × 630 px, com a marca genérica B, nome BARBEARIA, frase de apresentação e identificação de projeto demonstrativo. A imagem é referenciada por URL absoluta do repositório público para não depender de um domínio de hospedagem ainda não aprovado. A URL canônica da página continua sem definição.
 - Adicionado favicon SVG genérico, sem marca de estabelecimento real.
 - A janela de agendamento declara a relação com seu título e descrição; o resumo dinâmico é anunciado por região viva.
 - O foco retorna ao controle que abriu a janela depois do fechamento, aproveitando o gerenciamento nativo de foco do elemento `dialog`.
@@ -111,3 +111,11 @@ A Etapa 04 foi ampliada para que o mesmo modelo possa ser personalizado para uma
 - **Pendente de homologação:** testar em navegador real navegação por teclado/leitor de tela, foco, menu, diálogo, metadados, favicon e layout em celular, tablet e desktop. A auditoria estática não substitui testes visuais.
 - Não foi criado sitemap.xml nem robots.txt nesta etapa: a URL pública/canônica ainda não foi definida no escopo autorizado.
 - As pendências independentes da Etapa 03 permanecem abertas.
+
+
+### Complemento visual do compartilhamento social
+
+- Criado cartão próprio em `assets/images/social-card.svg`, proporção 1200 × 630, com fundo escuro, detalhes dourados, marca genérica B e textos já utilizados no site.
+- Configurados `og:image`, dimensões, tipo, texto alternativo, `twitter:image` e `twitter:card=summary_large_image`.
+- A imagem usa URL absoluta do arquivo público no GitHub, sem presumir domínio próprio ou URL canônica da página.
+- **Pendente:** validar a renderização em WhatsApp, Facebook e LinkedIn. Alguns serviços podem ter suporte limitado a SVG em prévias; se houver incompatibilidade, será necessária uma versão PNG/JPEG hospedada em URL pública estável.
