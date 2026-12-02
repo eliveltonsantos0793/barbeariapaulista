@@ -128,7 +128,7 @@ function openBooking() {
     document.querySelector("#servicos")?.scrollIntoView({ behavior: "smooth" });
     return;
   }
-  dialogTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  dialogTrigger = navigation?.contains(document.activeElement) ? menuButton : (document.activeElement instanceof HTMLElement ? document.activeElement : null);
   closeMenu();
   if (typeof dialog.showModal === "function") {
     document.body.classList.add("dialog-open");
