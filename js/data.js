@@ -22,9 +22,9 @@ export const siteData = {
     { id: "sobrancelha", name: "Sobrancelha", description: "Limpeza e alinhamento natural.", price: 20, duration: "15 min", label: "Cuidado" }
   ],
   gallery: [
-    { image: "assets/images/ambiente.png", alt: "Ambiente de barbearia ilustrativo", caption: "Ambiente & atmosfera" },
-    { image: "assets/images/corte.png", alt: "Cena de corte ilustrativa", caption: "Técnica & precisão" },
-    { image: "assets/images/barba.png", alt: "Cena de barba ilustrativa", caption: "Tradição & cuidado" }
+    { image: "assets/images/ambiente.png", width: 1408, height: 768, alt: "Ambiente de barbearia ilustrativo", caption: "Ambiente & atmosfera" },
+    { image: "assets/images/corte.png", width: 1408, height: 768, alt: "Cena de corte ilustrativa", caption: "Técnica & precisão" },
+    { image: "assets/images/barba.png", width: 1408, height: 768, alt: "Cena de barba ilustrativa", caption: "Tradição & cuidado" }
   ],
   testimonials: [
     { name: "Cliente demonstrativo 01", text: "Um ambiente agradável e atenção em cada detalhe. A experiência foi excelente." },

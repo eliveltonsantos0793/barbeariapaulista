@@ -28,3 +28,14 @@ Por utilizar módulos JavaScript, abra a pasta com um servidor HTTP local (por e
 ## Personalização futura
 
 Os dados editáveis estão centralizados em `js/data.js`. Só configure número de WhatsApp, endereço, mapa ou informações reais após receber autorização expressa do responsável.
+
+
+## Etapa 03 — imagens e desempenho
+
+- A imagem principal mantém carregamento prioritário (`loading="eager"` e `fetchpriority="high"`).
+- Imagens abaixo da primeira dobra usam carregamento tardio, decodificação assíncrona e prioridade baixa.
+- As dimensões intrínsecas (1376 × 768 para o Hero e 1408 × 768 para as demais imagens) foram declaradas para reduzir mudanças de layout durante o carregamento.
+- **Pendente:** conversão dos PNGs para WebP/AVIF e geração de variantes responsivas (`srcset`/`sizes`). Os quatro PNGs originais permanecem no repositório; não foram substituídos por arquivos convertidos nesta etapa.
+- **Pendente:** confirmar origem e licença de uso das imagens antes de uma publicação pública.
+
+A otimização de carregamento no HTML foi aplicada, mas a etapa de otimização dos próprios arquivos de imagem ainda não está concluída.

@@ -39,7 +39,7 @@ export function renderGallery() {
   if (!target) return;
   target.innerHTML = siteData.gallery.map(item => `
     <figure>
-      <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.alt)}" loading="lazy">
+      <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.alt)}" width="${Number(item.width) || 1408}" height="${Number(item.height) || 768}" loading="lazy" decoding="async" fetchpriority="low">
       <figcaption>${escapeHTML(item.caption)}</figcaption>
     </figure>
   `).join("");
