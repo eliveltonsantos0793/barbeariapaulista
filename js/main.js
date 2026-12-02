@@ -12,6 +12,7 @@ const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#main-nav");
 const dialog = document.querySelector("#booking-dialog");
 const toast = document.querySelector(".toast");
+let dialogTrigger = null;
 
 function showToast(message) {
   if (!toast) return;
@@ -127,6 +128,7 @@ function openBooking() {
     document.querySelector("#servicos")?.scrollIntoView({ behavior: "smooth" });
     return;
   }
+  dialogTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   closeMenu();
   if (typeof dialog.showModal === "function") {
     document.body.classList.add("dialog-open");
@@ -236,11 +238,12 @@ function setupCarousels() {
   });
 }
 
-function closeMenu() {
+function closeMenu({ restoreFocus = false } = {}) {
   if (!navigation || !menuButton) return;
   navigation.classList.remove("is-open");
   menuButton.setAttribute("aria-expanded", "false");
   menuButton.setAttribute("aria-label", "Abrir menu");
+  if (restoreFocus) menuButton.focus();
 }
 
 function applyResponsiveImages() {
@@ -289,7 +292,20 @@ menuButton?.addEventListener("click", () => {
   navigation?.classList.toggle("is-open", !isOpen);
 });
 
-navigation?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+navigation?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => closeMenu()));
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menuButton?.getAttribute("aria-expanded") === "true") closeMenu({ restoreFocus: true });
+});
+
+document.addEventListener("click", event => {
+  if (menuButton?.getAttribute("aria-expanded") !== "true") return;
+  if (!navigation?.contains(event.target) && !menuButton?.contains(event.target)) closeMenu();
+});
+
+window.matchMedia("(min-width: 721px)").addEventListener?.("change", event => {
+  if (event.matches) closeMenu();
+});
 
 document.addEventListener("click", event => {
   const selectButton = event.target.closest("[data-select-service]");
@@ -316,6 +332,8 @@ dialog?.addEventListener("click", event => {
 });
 dialog?.addEventListener("close", () => {
   document.body.classList.remove("dialog-open");
+  if (dialogTrigger?.isConnected) dialogTrigger.focus();
+  dialogTrigger = null;
 });
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
