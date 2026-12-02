@@ -14,7 +14,7 @@
 - `css/style.css`: estilos gerais.
 - `css/responsive.css`: responsividade e preferências de movimento.
 - `js/data.js`: fonte única de conteúdo e dados demonstrativos.
-- `js/components.js`: renderização de componentes orientados pelos dados.
+- `js/components.js`: renderização de serviços, horários, galeria e avaliações a partir dos dados.
 - `js/main.js`: interações e inicialização.
 - `assets/images/`: imagens ilustrativas.
 
