@@ -101,6 +101,10 @@ function configureBookingExperience() {
     : "Modo demonstrativo: nenhum dado será enviado e nenhuma reserva será realizada.";
   document.querySelectorAll("[data-booking-fields]").forEach(fields => {
     fields.hidden = !whatsappMode;
+    fields.querySelectorAll("input").forEach(input => {
+      input.disabled = !whatsappMode;
+      input.required = whatsappMode;
+    });
   });
   const dateInput = document.querySelector("#booking-date");
   if (dateInput) {
