@@ -60,6 +60,7 @@ Os dados editáveis estão centralizados em `js/data.js`. Só configure número 
 - **Status: validada pelo usuário.**
 - Em 02/12/2026, o usuário confirmou que os recursos da Etapa 04 estão funcionando corretamente.
 - A validação cobre a implementação demonstrativa de seleção, resumo, remoção, limpeza e regras de incompatibilidade entre serviços.
+- Em 02/12/2026, o usuário também confirmou o funcionamento correto da ampliação comercial: modo demonstrativo padrão e formulário de solicitação pelo WhatsApp no modo configurado.
 - Permanecem fora desta validação as pendências independentes da Etapa 03.
 
 
