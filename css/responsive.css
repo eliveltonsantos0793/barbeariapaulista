@@ -83,3 +83,28 @@
 @media (forced-colors: active) {
   :where(button, a, [tabindex="0"]):focus-visible { outline: 2px solid Highlight; }
 }
+
+/* Ajuste mobile do rodapé — Etapa 08 */
+@media (max-width: 720px) {
+  .footer-legal {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: .25rem;
+    border-top: 1px solid var(--color-ivory-hairline-soft);
+  }
+  .footer-legal a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: .75rem 0;
+    line-height: 1.4;
+  }
+  .footer-legal a + a {
+    border-top: 1px solid var(--color-ivory-hairline-soft);
+  }
+  .footer-legal .back-top {
+    justify-content: space-between;
+  }
+}
