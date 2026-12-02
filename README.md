@@ -88,4 +88,13 @@ A Etapa 04 foi ampliada para que o mesmo modelo possa ser personalizado para uma
 - Os controles têm área mínima de 48 × 48 px para facilitar o toque em dispositivos móveis.
 - Os depoimentos e nomes são fictícios e identificados visualmente como demonstrativos. Não são exibidas estrelas, notas ou classificações que possam ser confundidas com avaliações reais.
 - Não há rolagem automática. A navegação permanece sob controle do visitante.
-- **Pendente de homologação:** validar toque/arraste, botões, indicadores, limites, teclado e responsividade em celular, tablet e computador; conferir ausência de erros no console.
+
+
+### Homologação da Etapa 05
+
+- **Status: homologada e aprovada pelo usuário.**
+- Em 02/12/2026, o usuário confirmou que os testes da atualização funcionaram 100% e aprovou a homologação.
+- A aprovação encerra a pendência de homologação funcional da Etapa 05, incluindo a navegação dos carrosséis, controles, indicadores, limites, identificação dos depoimentos demonstrativos e interação por teclado conforme o roteiro de teste apresentado.
+- A implementação permanece sem rolagem automática e sem estrelas/notas de avaliações.
+- As pendências independentes da Etapa 03 continuam abertas e não são consideradas resolvidas por esta homologação.
+- A Etapa 06 permanece como próxima etapa oficial; seu início deve respeitar a revisão prévia do documento oficial de atualização e da arquitetura aprovada.
