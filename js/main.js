@@ -52,20 +52,28 @@ function applyResponsiveImages() {
     const config = siteData.images?.[image.dataset.responsiveImage];
     if (!config) return;
 
-    image.src = config.src;
     image.width = config.width;
     image.height = config.height;
-    image.sizes = config.sizes || "100vw";
 
     const candidates = Array.isArray(config.sources) ? config.sources : [];
     const validCandidates = candidates.filter(source => source.src && Number(source.width) > 0);
-    if (validCandidates.length) {
-      image.srcset = validCandidates
-        .map(source => `${source.src} ${Number(source.width)}w`)
-        .join(", ");
-    } else {
+    const srcset = validCandidates
+      .map(source => `${source.src} ${Number(source.width)}w`)
+      .join(", ");
+    const pictureSource = image.closest("picture")?.querySelector('source[type="image/webp"]');
+
+    if (pictureSource) {
+      pictureSource.sizes = config.sizes || "100vw";
+      if (srcset) pictureSource.srcset = srcset;
+      else pictureSource.removeAttribute("srcset");
       image.removeAttribute("srcset");
+    } else {
+      image.sizes = config.sizes || "100vw";
+      if (srcset) image.srcset = srcset;
+      else image.removeAttribute("srcset");
     }
+
+    image.src = config.src;
   });
 }
 
