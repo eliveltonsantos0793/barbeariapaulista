@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#171512"/><stop offset="1" stop-color="#29231b"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6CEA0"/><stop offset="1" stop-color="#B88E50"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#B88E50" stop-opacity=".18"/><stop offset="1" stop-color="#B88E50" stop-opacity="0"/></radialGradient>
+    <pattern id="lines" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#E6CEA0" stroke-opacity=".045" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#lines)"/>
+  <ellipse cx="900" cy="310" rx="430" ry="330" fill="url(#glow)"/>
+  <path d="M850 -20L1260 390M930 -30L1280 320M770 50L1180 460" stroke="#D1B17B" stroke-opacity=".09" stroke-width="2"/>
+  <rect x="76" y="72" width="1048" height="486" rx="24" fill="none" stroke="#D1B17B" stroke-opacity=".34" stroke-width="2"/>
+  <rect x="112" y="126" width="166" height="166" rx="24" fill="#0F0E0C" stroke="url(#gold)" stroke-width="3"/>
+  <path d="M160 154h49c27 0 42 14 42 36 0 16-8 27-23 33 18 4 29 17 29 37 0 24-18 38-47 38h-50V154zm27 24v36h19c14 0 22-6 22-18s-8-18-22-18h-19zm0 59v39h22c16 0 25-7 25-20s-9-19-25-19h-22z" fill="url(#gold)"/>
+  <path d="M112 330h166" stroke="#D1B17B" stroke-opacity=".65" stroke-width="2"/>
+  <text x="342" y="178" fill="#D1B17B" font-family="Arial, Helvetica, sans-serif" font-size="19" letter-spacing="6">TRADIÇÃO &amp; CUIDADO</text>
+  <text x="338" y="270" fill="#F4EFE6" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="bold" letter-spacing="1">BARBEARIA</text>
+  <path d="M342 302h610" stroke="url(#gold)" stroke-width="2"/>
+  <text x="342" y="370" fill="#F4EFE6" font-family="Georgia, 'Times New Roman', serif" font-size="39">O clássico nunca sai de estilo.</text>
+  <text x="342" y="418" fill="#C8BDAA" font-family="Arial, Helvetica, sans-serif" font-size="22">Uma experiência de cuidado em cada detalhe.</text>
+  <rect x="342" y="466" width="268" height="42" rx="21" fill="#D1B17B" fill-opacity=".12" stroke="#D1B17B" stroke-opacity=".55"/>
+  <text x="476" y="493" text-anchor="middle" fill="#E6CEA0" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="2">PROJETO DEMONSTRATIVO</text>
+  <text x="1080" y="520" text-anchor="end" fill="#A99B83" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="3">ESTILO · TÉCNICA · CUIDADO</text>
+</svg>
