@@ -26,3 +26,11 @@
 - Não adicionar chaves, tokens, números ou endereços reais sem autorização.
 - Preservar acessibilidade, HTML semântico, navegação por teclado e `prefers-reduced-motion`.
 - Não publicar ou configurar hospedagem sem autorização específica.
+
+
+## Etapa 05 — galeria, avaliações e navegação
+- Renderizar galeria e depoimentos exclusivamente a partir de `js/data.js`.
+- Manter rolagem nativa por toque/arraste e navegação por teclado.
+- Indicadores devem refletir o item visível; controles anterior/próximo devem respeitar os limites.
+- Depoimentos são fictícios e devem ser identificados como demonstrativos. Não apresentar estrelas, notas ou avaliações como reais.
+- Não adicionar rolagem automática nesta etapa.
