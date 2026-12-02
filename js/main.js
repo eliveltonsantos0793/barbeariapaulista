@@ -11,7 +11,7 @@ const selectedServices = new Set();
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#main-nav");
 const dialog = document.querySelector("#booking-dialog");
-const toast = document.querySelector("#toast");
+const toast = document.querySelector(".toast");
 
 function showToast(message) {
   if (!toast) return;
@@ -75,19 +75,104 @@ function clearSelection() {
   showToast("Sua seleção foi limpa.");
 }
 
+function isWhatsAppBookingEnabled() {
+  return siteData.booking?.mode === "whatsapp";
+}
+
+function configureBookingExperience() {
+  const whatsappMode = isWhatsAppBookingEnabled();
+  const actionLabel = whatsappMode ? "Solicitar pelo WhatsApp" : "Simular agendamento";
+  document.querySelectorAll(".js-book").forEach(button => {
+    button.textContent = actionLabel;
+  });
+  const title = document.querySelector("#dialog-title");
+  const message = document.querySelector("#dialog-message");
+  const confirm = document.querySelector(".dialog-confirm");
+  const note = document.querySelector("#booking-note");
+  if (title) title.innerHTML = whatsappMode
+    ? "Solicitação <em>de agendamento</em>"
+    : "Agendamento <em>demonstrativo</em>";
+  if (message) message.textContent = whatsappMode
+    ? "Preencha seus dados e confira os serviços. O WhatsApp será aberto com a mensagem pronta; o horário só será confirmado pela equipe."
+    : "Esta é uma prévia da experiência de agendamento. Nenhuma mensagem será enviada e nenhum horário será reservado.";
+  if (confirm) confirm.textContent = whatsappMode ? "Continuar pelo WhatsApp" : "Concluir simulação";
+  if (note) note.textContent = whatsappMode
+    ? "A solicitação será enviada por você pelo WhatsApp. A disponibilidade depende da confirmação da empresa."
+    : "Modo demonstrativo: nenhum dado será enviado e nenhuma reserva será realizada.";
+  document.querySelectorAll("[data-booking-fields]").forEach(fields => {
+    fields.hidden = !whatsappMode;
+  });
+  const dateInput = document.querySelector("#booking-date");
+  if (dateInput) {
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+      .toISOString().slice(0, 10);
+    dateInput.min = localToday;
+  }
+}
+
 function openBooking() {
   const selected = getSelectedServices();
+  const total = selected.reduce((sum, item) => sum + item.price, 0);
   const summary = selected.length
-    ? selected.map(item => `• ${item.name} — ${formatPrice(item.price)}`).join("\n") + `\nTotal demonstrativo: ${formatPrice(selected.reduce((sum, item) => sum + item.price, 0))}`
-    : "Nenhum serviço selecionado. Você pode explorar o cardápio e montar uma combinação.";
+    ? selected.map(item => `• ${item.name} — ${formatPrice(item.price)}`).join("\n") + `\nTotal: ${formatPrice(total)}`
+    : "Nenhum serviço selecionado. Volte ao cardápio para escolher ao menos um serviço.";
   document.querySelector("#dialog-summary").textContent = summary;
+  if (isWhatsAppBookingEnabled() && !selected.length) {
+    showToast("Selecione ao menos um serviço antes de solicitar o agendamento.");
+    document.querySelector("#servicos")?.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
   closeMenu();
   if (typeof dialog.showModal === "function") {
     document.body.classList.add("dialog-open");
     dialog.showModal();
   } else {
-    showToast("Prévia de agendamento: nenhuma reserva será realizada.");
+    showToast("Não foi possível abrir a janela de agendamento neste navegador.");
   }
+}
+
+function submitBookingRequest(event) {
+  event.preventDefault();
+  if (!isWhatsAppBookingEnabled()) {
+    dialog.close();
+    showToast("Simulação concluída. Nenhum agendamento foi enviado.");
+    return;
+  }
+
+  const phone = String(siteData.contact?.whatsapp || "").replace(/\D/g, "");
+  if (!/^\d{12,13}$/.test(phone)) {
+    showToast("Configure um número de WhatsApp válido em js/data.js antes de ativar o modo comercial.");
+    return;
+  }
+
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const name = document.querySelector("#booking-name").value.trim();
+  const dateValue = document.querySelector("#booking-date").value;
+  const time = document.querySelector("#booking-time").value;
+  const [year, month, day] = dateValue.split("-");
+  const date = `${day}/${month}/${year}`;
+  const selected = getSelectedServices();
+  const total = selected.reduce((sum, item) => sum + item.price, 0);
+  const serviceLines = selected.map(item => `- ${item.name}: ${formatPrice(item.price)}`).join("\n");
+  const message = [
+    siteData.booking?.message || "Olá! Gostaria de solicitar um agendamento.",
+    "",
+    `Nome: ${name}`,
+    `Data pretendida: ${date}`,
+    `Horário pretendido: ${time}`,
+    "",
+    "Serviços:",
+    serviceLines,
+    `Total estimado: ${formatPrice(total)}`,
+    "",
+    "Aguardo a confirmação da disponibilidade. Obrigado!"
+  ].join("\n");
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+  dialog.close();
+  showToast("WhatsApp aberto com sua solicitação. Envie a mensagem para concluir.");
 }
 
 function closeMenu() {
@@ -164,17 +249,17 @@ document.addEventListener("click", event => {
 });
 
 document.querySelector(".dialog-close")?.addEventListener("click", () => dialog.close());
-document.querySelector(".dialog-confirm")?.addEventListener("click", () => dialog.close());
+document.querySelector("#booking-form")?.addEventListener("submit", submitBookingRequest);
 dialog?.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();
 });
 dialog?.addEventListener("close", () => {
   document.body.classList.remove("dialog-open");
-  showToast("Demonstração encerrada. Nenhum agendamento foi enviado.");
 });
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 populateIdentity();
+configureBookingExperience();
 applyResponsiveImages();
 renderServices();
 renderHours();
