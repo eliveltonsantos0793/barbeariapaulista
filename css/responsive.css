@@ -22,9 +22,6 @@
   .hero-image { object-position: 58% center; }
   .hero-overlay { background: linear-gradient(0deg, rgba(18,16,13,.97), rgba(18,16,13,.72) 58%, rgba(18,16,13,.35)); }
   .hero-content { padding-top: 9rem; padding-bottom: 5rem; }
-  .hero-seal { right: 1.2rem; top: 6.5rem; bottom: auto; width: 78px; height: 78px; }
-  .hero-seal strong { font-size: .95rem; }
-  .hero-seal span { font-size: .35rem; }
   .intro-grid, .experience-grid, .visit-grid { grid-template-columns: 1fr; gap: 2rem; }
   .intro-grid { gap: .7rem; }
   .section-heading { align-items: start; flex-direction: column; gap: 1.2rem; margin-bottom: 2rem; }
@@ -50,7 +47,6 @@
   .brand-name { font-size: .72rem; }
   .hero-actions { align-items: stretch; flex-direction: column; }
   .hero-actions .button { width: 100%; }
-  .hero-seal { width: 66px; height: 66px; }
   .booking-dialog { padding: 2rem 1.3rem 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
