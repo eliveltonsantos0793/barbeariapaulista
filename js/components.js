@@ -49,6 +49,53 @@ export function renderHours() {
   ).join("");
 }
 
+
+export function renderLocation() {
+  const target = document.querySelector("#location-content");
+  if (!target) return;
+
+  const address = String(siteData.contact?.address || "").trim();
+  const configuredMapsUrl = String(siteData.contact?.mapsUrl || "").trim();
+
+  if (!address) {
+    target.innerHTML = `
+      <div class="location-placeholder" role="status">
+        <span class="location-placeholder-icon" aria-hidden="true">⌖</span>
+        <div>
+          <h3>Localização a configurar</h3>
+          <p>O endereço da empresa será informado aqui. Quando configurado em <code>js/data.js</code>, a prévia do Google Maps e o botão de rota serão exibidos automaticamente.</p>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const destination = encodeURIComponent(address);
+  const directionsUrl = configuredMapsUrl || `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
+  const embedUrl = `https://www.google.com/maps?q=${destination}&output=embed`;
+
+  target.innerHTML = `
+    <div class="location-details">
+      <div class="location-map">
+        <iframe
+          src="${escapeHTML(embedUrl)}"
+          title="Mapa com a localização de ${escapeHTML(siteData.name)}"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="location-card">
+        <span class="location-card-label">NOSSA LOCALIZAÇÃO</span>
+        <h3>${escapeHTML(siteData.name)}</h3>
+        <p>${escapeHTML(address)}</p>
+        <a class="button" href="${escapeHTML(directionsUrl)}" target="_blank" rel="noopener noreferrer">
+          Como chegar <span aria-hidden="true">↗</span>
+        </a>
+        <small>O Google Maps será aberto para você consultar a rota até a barbearia.</small>
+      </div>
+    </div>`;
+}
+
 export function renderGallery() {
   const target = document.querySelector("#gallery-track");
   if (!target) return;
