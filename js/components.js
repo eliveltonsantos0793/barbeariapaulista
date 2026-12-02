@@ -52,31 +52,28 @@ export function renderHours() {
 export function renderGallery() {
   const target = document.querySelector("#gallery-track");
   if (!target) return;
-  target.innerHTML = siteData.gallery.map(item => {
+  target.innerHTML = siteData.gallery.map((item, index) => {
     const candidates = Array.isArray(item.sources) ? item.sources : [];
     const srcset = candidates
       .filter(source => source.src && Number(source.width) > 0)
-      .map(source => `${escapeHTML(source.src)} ${Number(source.width)}w`)
+      .map(source => source.src + " " + Number(source.width) + "w")
       .join(", ");
     const sizes = escapeHTML(item.sizes || "100vw");
-    const responsiveAttributes = srcset ? `srcset="${srcset}" sizes="${sizes}"` : `sizes="${sizes}"`;
-    return `
-    <figure>
-      <img src="${escapeHTML(item.image)}" ${responsiveAttributes} alt="${escapeHTML(item.alt)}" width="${Number(item.width) || 1408}" height="${Number(item.height) || 768}" loading="lazy" decoding="async" fetchpriority="low">
-      <figcaption>${escapeHTML(item.caption)}</figcaption>
-    </figure>
-  `;
+    const responsiveAttributes = srcset ? 'srcset="' + srcset + '" sizes="' + sizes + '"' : 'sizes="' + sizes + '"';
+    return '<figure class="gallery-slide" role="group" aria-roledescription="slide" aria-label="' + (index + 1) + ' de ' + siteData.gallery.length + '">' +
+      '<img src="' + escapeHTML(item.image) + '" ' + responsiveAttributes + ' alt="' + escapeHTML(item.alt) + '" width="' + (Number(item.width) || 1408) + '" height="' + (Number(item.height) || 768) + '" loading="lazy" decoding="async" fetchpriority="low">' +
+      '<figcaption>' + escapeHTML(item.caption) + '</figcaption></figure>';
   }).join("");
 }
 
 export function renderTestimonials() {
   const target = document.querySelector("#review-track");
   if (!target) return;
-  target.innerHTML = siteData.testimonials.map(item => `
-    <figure class="review-card">
-      <div class="review-stars" aria-label="Avaliação ilustrativa">★★★★★</div>
-      <blockquote>“${escapeHTML(item.text)}”</blockquote>
-      <figcaption>${escapeHTML(item.name)}</figcaption>
-    </figure>`
+  target.innerHTML = siteData.testimonials.map((item, index) =>
+    '<figure class="review-card" role="group" aria-roledescription="slide" aria-label="' + (index + 1) + ' de ' + siteData.testimonials.length + '">' +
+      '<span class="review-demo-label">DEPOIMENTO DEMONSTRATIVO</span>' +
+      '<blockquote>“' + escapeHTML(item.text) + '”</blockquote>' +
+      '<figcaption>' + escapeHTML(item.name) + ' · exemplo fictício</figcaption></figure>'
   ).join("");
+}
 }
